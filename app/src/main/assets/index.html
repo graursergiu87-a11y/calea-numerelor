@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calea Numerelor</title>
+<meta name="claude:search" content="Calea Numerelor is a Waldorf-method maths companion for parents of children in grades 1 to 5. Parents read how each topic is taught at school, with worked examples and activities for home, and children play short rhythm and number-sequence games: rhythmic counting, missing-number sequences, a stepping-stone path, a multiplication star and four gnome characters for the four operations. Warm storybook look with a winding path of numbered stones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, calm storybook - a parent and child at the kitchen table
+   IDEA: a path of numbered stepping stones through a meadow (Calea Numerelor)
+   PICTURE: winding stone path, a gnome hopping 3, 6, 9, 12
+   COLOUR+TYPE: sun yellow field, sky blue, gnome red accent; Andika (made for early readers, Latin + Cyrillic)
+   LAYOUT: one phone column, pages like a main-lesson book, sticky bottom nav */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf7,#191a22);--card:light-dark(#fff,#252633);--ink:light-dark(#2b2520,#f3ede2);--mut:light-dark(#6d6256,#b8b0a4);--line:light-dark(#ece3d2,#383a4a);--sun:#f2b632;--sunbg:light-dark(#fde9b4,#3b321c);--sky:#3f7cc0;--skybg:light-dark(#e3eefa,#1f2d40);--red:#d64a3a;--leaf:#4c9a64;--ok:light-dark(#2f7d4a,#7fd39b);--bad:light-dark(#b8362a,#ff8f80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Andika,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0 0 .4em}h1{font-size:clamp(30px,7vw,42px)}h2{font-size:24px}h3{font-size:19px}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--sun);color:#2b2520}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:58px}
+.logo{font-weight:700;font-size:18px;white-space:nowrap;flex:1;display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;text-align:left}
+.langs{display:flex;gap:4px}
+.langs button{border:2px solid #2b2520;background:transparent;border-radius:20px;min-width:44px;min-height:36px;font-weight:700;font-size:14px}
+.langs button.on{background:#2b2520;color:var(--sun)}
+</style>
+<header class="top"><div class="wrap">
+  <button class="logo" data-act="go" data-v="home"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><ellipse cx="7" cy="20" rx="6" ry="4" fill="#fff"/><ellipse cx="18" cy="14" rx="6" ry="4" fill="#fff" opacity=".85"/><ellipse cx="28" cy="7" rx="5" ry="3.5" fill="#fff" opacity=".7"/></svg><span id="appName">Calea Numerelor</span></button>
+  <div class="langs" id="langs"><button data-act="lang" data-l="ro">RO</button><button data-act="lang" data-l="ru">RU</button><button data-act="lang" data-l="en">EN</button></div>
+</div></header>
+
+<style>
+.hero{background:var(--sun);color:#2b2520;padding:8px 0 0}
+.hero p{max-width:34em;margin:.2em 0 0}
+.hero svg{display:block;width:100%;height:auto;margin-top:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 2px 0 var(--line)}
+.big{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:16px 0}
+.big button{border:0;border-radius:20px;padding:18px 14px;text-align:left;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.big b{font-size:20px}.big span{font-size:15px;opacity:.85}
+.bp{background:var(--skybg)}.bc{background:var(--sunbg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:22px;padding:6px 14px;min-height:44px;font-weight:700}
+.chip.on{border-color:var(--sky);background:var(--skybg)}
+.muted{color:var(--mut);font-size:15px}
+.note{background:var(--skybg);border-radius:12px;padding:10px 14px;font-size:15px;margin:12px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,select{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.btn{border:0;border-radius:14px;background:var(--sky);color:#fff;font-weight:700;padding:10px 18px;min-height:46px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.red{background:var(--red)}
+.tabs5{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px}
+.tabs5 button{flex:none;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 14px;min-height:44px;font-weight:700}
+.tabs5 button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{display:grid;gap:10px;margin:12px 0}
+.item{display:flex;gap:14px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;min-height:64px;width:100%}
+.item b{display:block;font-size:18px}.item span{color:var(--mut);font-size:15px}
+.badge{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff}
+.soon{opacity:.6}
+.back{border:0;background:none;padding:12px 0;font-weight:700;color:var(--sky);min-height:44px}
+.sec{margin:18px 0}.sec h3{color:var(--sky)}.sec p{margin:.35em 0}
+.ex{background:var(--sunbg);border-radius:14px;padding:12px 16px}
+.lbl{display:block;font-weight:700;margin:14px 0 6px}
+</style>
+<main id="app" class="wrap" aria-live="polite"></main>
+
+<style>
+.gwrap{text-align:center}
+.help{color:var(--mut);margin:4px 0 12px}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:14px;overflow:hidden;margin:4px}
+.seg button{border:0;background:transparent;padding:8px 14px;min-height:44px}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.bigNum{font-size:clamp(72px,24vw,120px);font-weight:700;line-height:1.1;margin:10px 0;color:var(--mut);transition:transform .12s}
+.bigNum.m{color:var(--red)}.bigNum.pulse{transform:scale(1.08)}
+.trail{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:40px;margin:8px 0}
+.trail span{background:var(--sunbg);border-radius:10px;padding:4px 10px;font-weight:700}
+.trail span.miss{background:transparent;border:2px dashed var(--line);color:var(--mut)}
+.tap{width:min(260px,80vw);height:110px;border-radius:60px;border:0;background:var(--red);color:#fff;font-size:24px;font-weight:700;margin:10px auto;display:block;box-shadow:0 6px 0 #9c3127;touch-action:manipulation}
+.tap[hidden]{display:none}.tap:active{transform:translateY(4px);box-shadow:0 2px 0 #9c3127}
+.tap.ok{background:var(--leaf);box-shadow:0 6px 0 #2f6b42}.tap.bad{background:#8a8a8a;box-shadow:0 6px 0 #555}
+.seq{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.seq span{min-width:58px;padding:12px 8px;border-radius:14px;background:var(--card);border:2px solid var(--line);font-size:24px;font-weight:700}
+.seq span.q{border-color:var(--red);color:var(--red)}.seq span.b{color:var(--mut)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:360px;margin:12px auto}
+.opts button{border:2px solid var(--line);background:var(--card);border-radius:16px;font-size:26px;font-weight:700;min-height:64px}
+.opts button.wrong{border-color:var(--bad);color:var(--bad);animation:shake .3s}
+.opts button.right{border-color:var(--ok);color:var(--ok)}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.stepgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:10px;margin:14px 0}
+.stepgrid button{border:2px solid var(--line);background:var(--card);border-radius:16px;min-height:64px;font-size:22px;font-weight:700}
+.stepgrid small{display:block;font-size:12px;color:var(--mut);font-weight:400}
+.svgbox svg{width:100%;max-width:420px;height:auto;display:block;margin:0 auto}
+.baskets{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:12px 0}
+.basket{background:var(--sunbg);border-radius:0 0 40px 40px;min-height:130px;padding:10px;display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start;justify-content:center;border-top:6px solid #b27a3c}
+.nut{border:0;background:none;padding:2px;width:40px;height:40px}
+.eq{font-size:30px;font-weight:700;margin:6px 0}
+.story{font-size:20px;max-width:30em;margin:8px auto}
+.gn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.gn button{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:12px;min-height:120px;font-weight:700;font-size:18px}
+.score{font-size:20px;font-weight:700;margin:10px 0}
+.dots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.dots span{display:flex;gap:3px;padding:4px;border-radius:12px;border:2px solid var(--line)}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--sky);display:block}
+.prog{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin:10px 0}
+.prog div{border-radius:14px;padding:8px 4px;text-align:center;border:2px solid var(--line);font-weight:700;font-size:20px}
+.prog small{display:block;font-size:12px;font-weight:400}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-weight:700}.fr span+span{border-top:3px solid currentColor;padding:0 4px}
+.coins,.tray{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}.coins button,.tray button{border:0;background:none;padding:2px;min-width:44px;min-height:44px}
+.tray{min-height:60px;border:2px dashed var(--line);border-radius:16px;padding:8px}
+.mrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}.mrow b{width:32px;color:var(--mut)}
+.mrow button,.dgrid button{border:2px solid var(--line);background:var(--card);border-radius:12px;min-width:46px;min-height:44px;font-weight:700;font-size:17px}
+.mrow button.right,.dgrid button.on{background:var(--leaf);color:#fff;border-color:var(--leaf)}.mrow button.wrong{border-color:var(--bad)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px;margin:12px 0}
+#geoC{width:100%;max-width:360px;aspect-ratio:1;background:var(--card);border:2px solid var(--line);border-radius:18px;touch-action:none;display:block;margin:0 auto}
+.opts .fr{font-size:24px}
+.prog .k{background:var(--leaf);color:#fff;border-color:var(--leaf)}.prog .l{background:var(--sunbg)}
+</style>
+
+<style>
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.nav button{border:0;background:none;min-height:62px;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mut)}
+.nav button.on{color:var(--ink);font-weight:700}
+.nav svg{width:24px;height:24px}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:20px;opacity:0;transition:.25s;pointer-events:none;z-index:9;max-width:90vw;text-align:center;font-weight:700}
+#toast.show{opacity:1;transform:translateX(-50%)}
+#over{position:fixed;inset:0;background:rgba(20,20,30,.6);display:none;place-items:center;z-index:10;padding:20px}
+#over.show{display:grid}#over .card{max-width:380px;text-align:center}
+</style>
+<nav class="nav" id="nav">
+  <button data-act="go" data-v="home" data-n="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H3z"/></svg><span></span></button>
+  <button data-act="go" data-v="parent" data-n="parent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></svg><span></span></button>
+  <button data-act="go" data-v="child" data-n="child"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l5 10H7z"/><circle cx="12" cy="15" r="3"/><path d="M8 22c0-3 8-3 8 0"/></svg><span></span></button>
+  <button data-act="go" data-v="garden" data-n="garden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3"/><path d="M12 11v11M12 17c-3 0-5-2-5-4M12 19c3 0 5-2 5-4"/></svg><span></span></button>
+  <button data-act="go" data-v="settings" data-n="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><span></span></button>
+</nav>
+<div id="toast" role="status"></div>
+<div id="over"><div class="card"><h2 id="overT"></h2><button class="btn" data-act="overok">OK</button></div></div>
+
+<script>
+{
+/* ---------- texte interfață ---------- */
+const L={
+ro:{app:"Calea Numerelor",nav_home:"Acasă",nav_parent:"Părinte",nav_child:"Copil",nav_garden:"Grădina",nav_settings:"Setări",
+grade:"Clasa {n}",soon:"În curând",soonTxt:"Temele pentru clasele 3–5 vin în pasul următor.",roOnly:"",
+heroTitle:"Ce face copilul meu la matematică",heroTxt:"Metoda Waldorf explicată pe clase, cu exemple pas cu pas și jocuri cu șiruri pentru acasă.",
+who:"Cine învață?",addChild:"+ Adaugă copil",childName:"Numele copilului",save:"Salvează",cancel:"Renunță",del:"Șterge",
+forParent:"Pentru părinte",forParentTxt:"Ce învață la școală și cum ajuți",forChild:"Pentru copil",forChildTxt:"Jocuri cu șiruri și ritm",
+method:"Cum predă Waldorf matematica",methodTxt:"Ideile de bază, pe scurt",
+sec_what:"Ce învață",sec_why:"De ce așa",sec_school:"Cum arată la școală",sec_ex:"Exemplu pas cu pas",sec_home:"Cum ajuți acasă",sec_mist:"Greșeli frecvente",
+gamesFor:"Jocuri pentru această temă",
+garden:"Grădina",gardenOf:"Grădina lui {n}",gardenEmpty:"Fiecare joc reușit face să crească o floare.",flowers:"{n} flori",
+progress:"Șirurile 1–12",st_k:"știe",st_l:"învață",st_n:"încă nu",skills:"Alte jocuri reușite",
+start:"Începe",stop:"Oprește",again:"Încă o dată",back:"← Înapoi",chooseStep:"Alege șirul",stepOf:"din {n} în {n}",other:"Alt șir",
+tempo:"Ritm",slow:"lent",mid:"mediu",fast:"rapid",listen:"Ascultă",play:"Joacă",tapHere:"Bate aici!",
+r_help:"Numerele curg în ritm. Apasă butonul doar la numerele din șir și spune-le cu voce tare.",r_listen:"Ascultă întâi: numerele din șir bat mai tare.",
+hits:"prinse",misses:"scăpate",extra:"în plus",good:"Bravo!",tryAgain:"Mai încearcă",newFlower:"A crescut o floare nouă!",almost:"Aproape! Mai încearcă o dată.",listenDone:"Gata. Acum încearcă tu: „Joacă”.",
+g_rhythm:"Ritmul",g_rhythm_d:"Numără în ritm și prinde numerele din șir",
+g_gaps:"Șirul cu goluri",g_gaps_d:"Completează numerele care lipsesc",
+g_path:"Poteca piticului",g_path_d:"Ajută piticul să sară din piatră în piatră",
+g_star:"Steaua înmulțirii",g_star_d:"Unește punctele și descoperă forma șirului",
+g_parts:"Întreg și părți",g_parts_d:"Împarte castanele în două coșuri, în toate felurile",
+g_gnomes:"Cei 4 pitici",g_gnomes_d:"Povești cu adunare, scădere, înmulțire, împărțire",
+g_roman:"Cifrele romane",g_roman_d:"I, V, X: numere din degete și mâini",
+g_parity:"Par sau impar",g_parity_d:"Pot sta toți în perechi?",
+gaps_help:"Ce număr lipsește?",hint:"Ajutor",hintTxt:"Pașii sunt {n}. Când șirul merge înapoi, scade câte {n}.",
+path_help:"Pe ce piatră sare piticul acum? (din {n} în {n})",
+star_help:"Atinge punctul cu ultima cifră a următorului număr din șir.",star_next:"Ce urmează după {a}? Atinge ultima lui cifră.",star_done:"Gata! Asta e forma șirului lui {n}.",
+parts_help:"Atinge o castană ca s-o muți în celălalt coș. Când ai un fel nou, apasă „Am găsit”.",parts_found:"Am găsit",parts_have:"Ai găsit {a} din {b} feluri",parts_dup:"Pe acesta l-ai găsit deja",parts_both:"Pune castane în ambele coșuri",newNum:"Alt număr",parts_all:"Le-ai găsit pe toate!",
+gn_all:"Toți piticii",gn_plus:"Plus",gn_minus:"Minus",gn_times:"Ori",gn_div:"Împarte",
+gn_plus_d:"adună tot ce găsește",gn_minus_d:"ia sau pierde ceva",gn_times_d:"aleargă și înmulțește",gn_div_d:"împarte drept, la toți la fel",
+answerIs:"Răspunsul: {a}",roman_q:"Ce număr este acesta?",roman_q2:"Cum se scrie cu cifre romane?",roman_hint:"I = un deget · V = o mână · X = două mâini",
+even:"Par",odd:"Impar",parity_q:"Este par sau impar?",
+lang:"Limba",voice:"Voce",voiceOff:"Doar text",voiceOn:"Text și voce",voiceNote:"Folosește vocea telefonului; poate suna puțin robotic.",voiceTest:"Încearcă vocea",
+limit:"Limită de timp pentru copil",limitOff:"Fără limită",min:"{n} min",timeUp:"Timpul de joacă s-a terminat. Hai să numărăm afară!",
+kids:"Copii",resetProg:"Șterge progresul",sure:"Apasă din nou pentru a confirma",noKid:"Adaugă un copil pe pagina Acasă, ca să-i crească grădina.",local:"Datele rămân doar pe acest dispozitiv.",
+q:"Întrebarea {a} din {b}",done:"Gata!",correctN:"{a} din {b} corecte"},
+ru:{app:"Путь чисел",nav_home:"Главная",nav_parent:"Родителю",nav_child:"Ребёнку",nav_garden:"Сад",nav_settings:"Настройки",
+grade:"{n} класс",soon:"Скоро",soonTxt:"Темы для 3–5 классов появятся на следующем шаге.",roOnly:"Подробные объяснения пока только на румынском. Перевод — на следующем шаге.",
+heroTitle:"Что мой ребёнок делает на математике",heroTxt:"Вальдорфский метод по классам: примеры шаг за шагом и игры с числовыми рядами для дома.",
+who:"Кто учится?",addChild:"+ Добавить ребёнка",childName:"Имя ребёнка",save:"Сохранить",cancel:"Отмена",del:"Удалить",
+forParent:"Родителю",forParentTxt:"Что учат в школе и как помочь",forChild:"Ребёнку",forChildTxt:"Игры с рядами и ритмом",
+method:"Как вальдорфская школа учит математике",methodTxt:"Основные идеи кратко",
+sec_what:"Что учат",sec_why:"Почему так",sec_school:"Как это выглядит в школе",sec_ex:"Пример шаг за шагом",sec_home:"Как помочь дома",sec_mist:"Частые ошибки",
+gamesFor:"Игры по этой теме",
+garden:"Сад",gardenOf:"Сад: {n}",gardenEmpty:"За каждую удачную игру вырастает цветок.",flowers:"цветов: {n}",
+progress:"Ряды 1–12",st_k:"знает",st_l:"учит",st_n:"ещё нет",skills:"Другие удачные игры",
+start:"Начать",stop:"Стоп",again:"Ещё раз",back:"← Назад",chooseStep:"Выбери ряд",stepOf:"через {n}",other:"Другой ряд",
+tempo:"Темп",slow:"медленно",mid:"средне",fast:"быстро",listen:"Слушать",play:"Играть",tapHere:"Хлопни!",
+r_help:"Числа идут в ритме. Нажимай кнопку только на числах из ряда и называй их вслух.",r_listen:"Сначала послушай: числа из ряда звучат громче.",
+hits:"поймано",misses:"пропущено",extra:"лишних",good:"Молодец!",tryAgain:"Попробуй ещё",newFlower:"Вырос новый цветок!",almost:"Почти! Попробуй ещё раз.",listenDone:"Готово. Теперь сам: «Играть».",
+g_rhythm:"Ритм",g_rhythm_d:"Считай в ритме и лови числа из ряда",
+g_gaps:"Ряд с пропусками",g_gaps_d:"Впиши пропущенные числа",
+g_path:"Тропинка гномика",g_path_d:"Помоги гномику прыгать с камня на камень",
+g_star:"Звезда умножения",g_star_d:"Соедини точки и найди форму ряда",
+g_parts:"Целое и части",g_parts_d:"Разложи каштаны в две корзины всеми способами",
+g_gnomes:"Четыре гномика",g_gnomes_d:"Истории со сложением, вычитанием, умножением, делением",
+g_roman:"Римские цифры",g_roman_d:"I, V, X: числа из пальцев и ладоней",
+g_parity:"Чётное или нечётное",g_parity_d:"Все ли встанут парами?",
+gaps_help:"Какого числа не хватает?",hint:"Подсказка",hintTxt:"Шаг — {n}. Если ряд идёт назад, отнимай по {n}.",
+path_help:"На какой камень прыгнет гномик? (через {n})",
+star_help:"Нажми точку с последней цифрой следующего числа ряда.",star_next:"Что идёт после {a}? Нажми его последнюю цифру.",star_done:"Готово! Это форма ряда {n}.",
+parts_help:"Нажми на каштан, чтобы переложить его. Нашёл новый способ — нажми «Нашёл».",parts_found:"Нашёл",parts_have:"Найдено {a} из {b}",parts_dup:"Этот способ уже есть",parts_both:"Положи каштаны в обе корзины",newNum:"Другое число",parts_all:"Ты нашёл все способы!",
+gn_all:"Все гномики",gn_plus:"Плюс",gn_minus:"Минус",gn_times:"Умножай",gn_div:"Дели",
+gn_plus_d:"собирает всё, что найдёт",gn_minus_d:"отдаёт или теряет",gn_times_d:"бегает и умножает",gn_div_d:"делит честно, всем поровну",
+answerIs:"Ответ: {a}",roman_q:"Какое это число?",roman_q2:"Как записать римскими цифрами?",roman_hint:"I — палец · V — ладонь · X — две ладони",
+even:"Чётное",odd:"Нечётное",parity_q:"Чётное или нечётное?",
+lang:"Язык",voice:"Голос",voiceOff:"Только текст",voiceOn:"Текст и голос",voiceNote:"Используется голос телефона; может звучать немного механически.",voiceTest:"Проверить голос",
+limit:"Ограничение времени для ребёнка",limitOff:"Без ограничения",min:"{n} мин",timeUp:"Время игры закончилось. Давай посчитаем на улице!",
+kids:"Дети",resetProg:"Сбросить прогресс",sure:"Нажмите ещё раз для подтверждения",noKid:"Добавьте ребёнка на главной странице, чтобы рос его сад.",local:"Данные хранятся только на этом устройстве.",
+q:"Вопрос {a} из {b}",done:"Готово!",correctN:"Верно: {a} из {b}"},
+en:{app:"The Path of Numbers",nav_home:"Home",nav_parent:"Parent",nav_child:"Child",nav_garden:"Garden",nav_settings:"Settings",
+grade:"Grade {n}",soon:"Coming soon",soonTxt:"Topics for grades 3–5 come in the next step.",roOnly:"The detailed explanations are in Romanian for now. Translation comes next.",
+heroTitle:"What my child does in maths",heroTxt:"The Waldorf method by grade, with step-by-step examples and number-sequence games for home.",
+who:"Who is learning?",addChild:"+ Add child",childName:"Child's name",save:"Save",cancel:"Cancel",del:"Delete",
+forParent:"For the parent",forParentTxt:"What they learn at school and how to help",forChild:"For the child",forChildTxt:"Sequence and rhythm games",
+method:"How Waldorf teaches maths",methodTxt:"The core ideas, briefly",
+sec_what:"What they learn",sec_why:"Why this way",sec_school:"What it looks like at school",sec_ex:"Step-by-step example",sec_home:"How to help at home",sec_mist:"Common mistakes",
+gamesFor:"Games for this topic",
+garden:"Garden",gardenOf:"{n}'s garden",gardenEmpty:"Every game done well grows a flower.",flowers:"{n} flowers",
+progress:"Sequences 1–12",st_k:"knows",st_l:"learning",st_n:"not yet",skills:"Other games done well",
+start:"Start",stop:"Stop",again:"Again",back:"← Back",chooseStep:"Choose a sequence",stepOf:"in {n}s",other:"Another sequence",
+tempo:"Tempo",slow:"slow",mid:"medium",fast:"fast",listen:"Listen",play:"Play",tapHere:"Clap here!",
+r_help:"Numbers flow in a rhythm. Press the button only on numbers in the sequence and say them out loud.",r_listen:"Listen first: numbers in the sequence beat louder.",
+hits:"caught",misses:"missed",extra:"extra",good:"Well done!",tryAgain:"Try again",newFlower:"A new flower has grown!",almost:"Almost! Try once more.",listenDone:"Done. Now your turn: “Play”.",
+g_rhythm:"Rhythm",g_rhythm_d:"Count in rhythm and catch the sequence numbers",
+g_gaps:"Sequence with gaps",g_gaps_d:"Fill in the missing numbers",
+g_path:"The gnome's path",g_path_d:"Help the gnome hop from stone to stone",
+g_star:"Times-table star",g_star_d:"Join the dots and find each sequence's shape",
+g_parts:"Whole and parts",g_parts_d:"Split the chestnuts into two baskets every way",
+g_gnomes:"The 4 gnomes",g_gnomes_d:"Stories of adding, taking away, multiplying, sharing",
+g_roman:"Roman numerals",g_roman_d:"I, V, X: numbers from fingers and hands",
+g_parity:"Even or odd",g_parity_d:"Can everyone stand in pairs?",
+gaps_help:"Which number is missing?",hint:"Hint",hintTxt:"The steps are {n}. When the sequence goes backwards, take away {n}.",
+path_help:"Which stone does the gnome hop to? (in {n}s)",
+star_help:"Tap the dot with the last digit of the next number.",star_next:"What comes after {a}? Tap its last digit.",star_done:"Done! This is the shape of the {n} sequence.",
+parts_help:"Tap a chestnut to move it to the other basket. Found a new way? Press “Found it”.",parts_found:"Found it",parts_have:"Found {a} of {b} ways",parts_dup:"You already found this one",parts_both:"Put chestnuts in both baskets",newNum:"Another number",parts_all:"You found them all!",
+gn_all:"All gnomes",gn_plus:"Plus",gn_minus:"Minus",gn_times:"Times",gn_div:"Divide",
+gn_plus_d:"gathers everything he finds",gn_minus_d:"gives or loses something",gn_times_d:"runs and multiplies",gn_div_d:"shares fairly, the same for all",
+answerIs:"The answer: {a}",roman_q:"Which number is this?",roman_q2:"How is it written in Roman numerals?",roman_hint:"I = one finger · V = one hand · X = two hands",
+even:"Even",odd:"Odd",parity_q:"Even or odd?",
+lang:"Language",voice:"Voice",voiceOff:"Text only",voiceOn:"Text and voice",voiceNote:"Uses the phone's voice; it may sound a little robotic.",voiceTest:"Test the voice",
+limit:"Time limit for the child",limitOff:"No limit",min:"{n} min",timeUp:"Play time is over. Let's go count outside!",
+kids:"Children",resetProg:"Reset progress",sure:"Press again to confirm",noKid:"Add a child on the Home page so their garden can grow.",local:"Data stays on this device only.",
+q:"Question {a} of {b}",done:"Done!",correctN:"{a} of {b} correct"}
+};
+
+/* ---------- conținut pentru părinți (română) ---------- */
+const METHOD=[
+`Matematica pornește din corp și mișcare: copiii merg, bat din palme, sar și aruncă mingea în timp ce numără. Abia după aceea vin imaginea (povestea, desenul) și, la urmă, cifra și regula scrisă.`,
+`De la întreg la părți: întâi se vede întregul (de exemplu 12 castane), apoi copilul descoperă în câte feluri se poate desface. Așa învață că o problemă poate avea mai multe răspunsuri bune.`,
+`Ritm și repetiție: șirurile și tabla înmulțirii se învață ca un cântec, în pași, înainte și înapoi, câteva minute în fiecare zi, nu prin memorare pe de rost.`,
+`Epoci și caietul de epocă: la ora principală de dimineață se lucrează 3–4 săptămâni pe o singură temă (o „epocă”). Copilul își face propriul manual, caietul de epocă, cu desene și cifre colorate. Între epocile de matematică exersarea continuă în orele de exercițiu.`,
+`Fără note în clasele mici: învățătorul scrie la final de an o caracterizare a copilului. De aceea nici aplicația nu dă note, ci face să crească flori.`,
+`Fiecare școală Waldorf își adaptează puțin programa. Dacă ceva diferă la școala copilului, întrebați învățătorul ce epocă urmează: așa puteți repeta acasă exact ce fac ei.`];
+
+const TOPICS=[
+{id:"g1-calit",g:1,t:"Calitatea numerelor",games:["roman"],
+what:`Numerele de la 1 la 12 nu sunt doar cantități: fiecare are un „caracter”. 1 este întregul, unul singur (soarele, eu). 2 înseamnă perechi și opuse (zi și noapte, stânga și dreapta). 3 este mama, tata și copilul. 4 sunt anotimpurile și punctele cardinale. 5 sunt degetele unei mâini. 7 sunt zilele săptămânii și culorile curcubeului. 12 sunt lunile anului.`,
+why:`La 7 ani copilul gândește în imagini. Un număr legat de ceva din lume rămâne în memorie și are sens, nu e doar un semn pe tablă.`,
+school:`Învățătorul spune o poveste pentru fiecare număr. Copiii caută în clasă și în natură lucruri „de câte 3”, apoi desenează mare în caietul de epocă, cu creioane cerate, cifra care iese din imagine.`,
+ex:`Numărul 4:\n1. Întrebați: „Ce lucruri vin câte 4?”\n2. Copilul găsește: anotimpurile, picioarele mesei, roțile mașinii, labele pisicii.\n3. Desenați împreună un pătrat: 4 colțuri, 4 laturi.\n4. Scrieți cifra 4 mare, colorată.`,
+home:`Faceți o plimbare de „vânătoare de numere”: 5 petale, 2 aripi, 4 picioare de bancă. Rugați copilul să vă spună el povestea numărului de la școală.`,
+mist:`Nu grăbiți calculul. Dacă la vârsta asta copilul încă „vede” numerele ca imagini, e exact ce trebuie.`},
+{id:"g1-roman",g:1,t:"Cifrele romane",games:["roman"],
+what:`Cifrele romane de la I la XII, de obicei înaintea cifrelor arabe sau împreună cu ele.`,
+why:`Cifrele romane vin direct din mâini: I este un deget, V este mâna deschisă (unghiul dintre degetul mare și celelalte), X sunt două mâini, adică doi V uniți. Copilul simte numărul în propriul corp.`,
+school:`Copiii arată numerele cu degetele, apoi le „construiesc” din bețișoare pe bancă și le scriu în caiet. Ceasul cu cifre romane este un exemplu din viață.`,
+ex:`VII = V + I + I = 5 + 2 = 7\nIV = un deget înainte de mână = 5 − 1 = 4\nIX = un deget înainte de două mâini = 10 − 1 = 9\nXII = X + I + I = 12`,
+home:`Faceți cifre romane din scobitori sau bețișoare pe masă. Căutați ceasuri și clădiri cu cifre romane.`,
+mist:`Confuzia dintre IV și VI. Regula simplă: cifra mică pusă în stânga scade, pusă în dreapta adaugă.`},
+{id:"g1-ritm",g:1,t:"Numărat ritmic",games:["rhythm","gaps","path"],
+what:`Copilul numără în ritm până la 100, apoi din 2 în 2, din 5 în 5, din 10 în 10, uneori și din 3 în 3.`,
+why:`La 7 ani învățarea trece prin mișcare și voință. Ritmul ține memoria trează. Șirurile de acum devin tabla înmulțirii din clasa a 2-a.`,
+school:`Copiii stau în cerc și pășesc, bat din palme sau își aruncă un săculeț cu boabe. Spun numerele în șoaptă și strigă tare doar pe cele din șir: „unu, DOI, trei, PATRU…”.`,
+ex:`Șirul lui 2 cu pași:\n1. Pas cu piciorul stâng, spuneți în șoaptă „unu”.\n2. Pas cu dreptul și bătaie din palme, spuneți tare „DOI”.\n3. Continuați: trei (șoaptă), PATRU (tare)… până la 20.\n4. Apoi doar numerele tari: 2, 4, 6, 8… 20.`,
+home:`Numărați pe scări, sărind coarda sau aruncând mingea: tare doar numerele din șir. Folosiți jocul „Ritmul”.`,
+mist:`Dacă greșește când merge repede, încetiniți ritmul, nu opriți jocul. Un ritm constant contează mai mult decât viteza.`},
+{id:"g1-pitici",g:1,t:"Cei 4 pitici: cele 4 operații",games:["gnomes"],
+what:`Toate cele 4 operații (adunarea, scăderea, înmulțirea și împărțirea) se învață încă din clasa întâi, prin povești.`,
+why:`Copilul vede operațiile ca pe niște personaje vii. În multe școli Waldorf fiecare operație e legată de un temperament: Plus este flegmaticul care adună tot, Minus este melancolicul care pierde ceva, Ori este sangvinicul care aleargă și înmulțește repede, Împarte este colericul care împarte drept, la toți la fel.`,
+school:`Învățătorul spune povestea piticilor care lucrează în munte cu pietre prețioase. Copiii joacă scenete, folosesc castane și pietricele, iar la urmă scriu semnele +, −, ×, :.`,
+ex:`Plus: 3 pietre și încă 4 pietre = 7 pietre (3 + 4 = 7)\nMinus: 7 mere, pierde 2 = rămân 5 (7 − 2 = 5)\nOri: 3 coșuri cu câte 2 nuci = 6 nuci (3 × 2 = 6)\nÎmparte: 6 castane la 3 prieteni = câte 2 (6 : 3 = 2)`,
+home:`Folosiți castane sau nasturi. Inventați voi povestea, iar copilul să fie el piticul care adună sau împarte.`,
+mist:`Nu cereți semnele scrise prea devreme. Întâi povestea și obiectele, apoi simbolul.`},
+{id:"g1-intreg",g:1,t:"De la întreg la părți",games:["parts"],
+what:`În loc de „5 + 7 = ?”, Waldorf începe adesea cu „12 = ? + ?”.`,
+why:`Copilul vede întâi întregul, apoi descoperă că se poate desface în mai multe feluri. Așa înțelege că există mai multe răspunsuri bune, iar gândirea devine flexibilă.`,
+school:`Învățătorul pune 12 castane într-o grămadă, iar copiii caută toate felurile de a le împărți în două coșuri: 12 = 6 + 6 = 7 + 5 = 8 + 4…`,
+ex:`10 în două coșuri:\n10 = 1 + 9\n10 = 2 + 8\n10 = 3 + 7\n10 = 4 + 6\n10 = 5 + 5`,
+home:`La masă: „Avem 8 căpșuni pentru doi. Cum le putem împărți?” Folosiți jocul „Întreg și părți”.`,
+mist:`Nu e o greșeală dacă dă un singur răspuns. Întrebați blând: „Mai este un fel?”`},
+{id:"g2-tabla",g:2,t:"Tabla înmulțirii ca șiruri",games:["rhythm","gaps","path"],
+what:`Tabla înmulțirii de la 1 la 12, învățată ca șiruri ritmice: 3, 6, 9, 12… 36.`,
+why:`Când copilul știe șirul în ritm, înmulțirea vine singură: 3 × 4 este al patrulea pas din șirul lui 3. La fel împărțirea: 12 : 3 înseamnă câți pași de 3 sunt până la 12.`,
+school:`În cerc, cu pași, bătăi din palme și mingea aruncată; înainte și înapoi; de obicei câte o tablă pe săptămână. Copiii scriu șirurile colorat în caiet.`,
+ex:`Șirul lui 4: 4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48\n4 × 7 = ? Numărați 7 pași în șir: 4, 8, 12, 16, 20, 24, 28. Deci 28.\n28 : 4 = ? Câți pași de 4 până la 28? 7.`,
+home:`Câte un șir pe zi, de 3–4 ori, la plimbare sau pe scări, înainte și înapoi. Jocurile „Ritmul”, „Șirul cu goluri” și „Poteca piticului”.`,
+mist:`Dacă un șir nu merge, întoarceți-vă la ritm și mișcare, nu la memorare.`},
+{id:"g2-steaua",g:2,t:"Steaua înmulțirii",games:["star"],
+what:`Pe un cerc cu 10 puncte (de la 0 la 9) se unește ultima cifră a fiecărui număr din șir.`,
+why:`Copilul vede că fiecare tablă are o formă: șirul lui 2 face un pentagon, al lui 4 o stea cu 5 colțuri, al lui 3 o stea cu 10 colțuri, al lui 5 o linie. Matematica devine frumusețe.`,
+school:`Copiii desenează stelele în caiet cu creioane colorate și observă că tablele „pereche” (2 și 8, 3 și 7, 4 și 6) fac aceeași formă, desenată în sens invers.`,
+ex:`Șirul lui 3: 3, 6, 9, 12, 15, 18, 21, 24, 27, 30\nUltimele cifre: 3, 6, 9, 2, 5, 8, 1, 4, 7, 0\nUniți punctele în această ordine și iese o stea cu 10 colțuri.`,
+home:`Desenați un cerc cu 10 puncte pe hârtie și faceți câte o stea pe săptămână. Jocul „Steaua înmulțirii”.`,
+mist:`Se unește ultima cifră, nu numărul întreg: pentru 12 se merge la punctul 2.`},
+{id:"g2-par",g:2,t:"Numere pare și impare",games:["parity","rhythm"],
+what:`Numerele pare (2, 4, 6…) și impare (1, 3, 5…).`,
+why:`E legat de numărul 2 și de perechi: la un număr par fiecare are pereche, la unul impar rămâne unul singur. Copilul o simte, nu doar o memorează.`,
+school:`Copiii se așază în perechi; dacă rămâne unul singur, numărul lor e impar. Mersul stâng–drept e și el par–impar.`,
+ex:`7 copii: 3 perechi și unul singur, deci 7 e impar.\n10 copii: 5 perechi, nimeni singur, deci 10 e par.\nUn număr mare e par dacă ultima cifră e pară: 34 e par, 57 e impar.`,
+home:`Puneți șosetele în perechi! Jocul „Par sau impar”.`,
+mist:`Copilul se uită la tot numărul în loc de ultima cifră. Arătați-i șirul lui 2: toate numerele lui sunt pare.`},
+{id:"g2-zeci",g:2,t:"Unități, zeci, sute",games:["gaps"],
+what:`Valoarea poziției: 345 înseamnă 3 sute, 4 zeci și 5 unități.`,
+why:`Se învață concret: 10 bețișoare se leagă într-un mănunchi (o zece), iar 10 mănunchiuri într-un snop (o sută). Copilul vede de ce cifra are alt înțeles în alt loc.`,
+school:`Bețișoare legate cu elastic, castane în pungi de câte 10, povestea unui pitic care împachetează comorile.`,
+ex:`23 = 2 mănunchiuri și 3 bețișoare libere\n40 = 4 mănunchiuri, niciun bețișor liber\n125 = 1 snop, 2 mănunchiuri și 5 bețișoare`,
+home:`Faceți mănunchiuri de câte 10 scobitori cu elastic. Numărați bani: monede de 1, 10 și 50 de bani.`,
+mist:`Confuzia 21 / 12. Întrebați: „Câte mănunchiuri ai? Câte bețișoare libere?”`},
+{id:"g2-calcul",g:2,t:"Calcul mental: familiile de numere",games:["gnomes"],
+what:`Cele 4 operații cu numere până la 100 și legătura dintre ele: înmulțirea cu împărțirea, adunarea cu scăderea.`,
+why:`Copilul vede operațiile ca o familie: dacă știe 3 × 4 = 12, știe și 4 × 3, 12 : 3 și 12 : 4.`,
+school:`Probleme spuse oral, povești mai lungi cu cei 4 pitici, calcul în minte în cerc.`,
+ex:`Familia lui 12 cu 3 și 4:\n3 × 4 = 12\n4 × 3 = 12\n12 : 3 = 4\n12 : 4 = 3`,
+home:`Probleme din viața de zi cu zi: cumpărături, rețete, împărțit fructe. Jocul „Cei 4 pitici”.`,
+mist:`Nu cereți încă metode scrise, cum e adunarea în coloană. Ele vin de obicei în clasa a 3-a.`}
+];
+TOPICS.push(
+{id:"g3-masuri",g:3,t:"Măsuri: lungime, greutate, volum",games:["measures"],
+what:`Unitățile de măsură: metrul, centimetrul și kilometrul; kilogramul și gramul; litrul și mililitrul. Întâi se folosesc măsurile vechi, luate din corp: palma, cotul, pasul, piciorul.`,
+why:`Pe la 9 ani copilul trece prin ceea ce Waldorf numește „Rubiconul”: se simte mai separat de lume și vrea să știe cum se face totul. De aceea clasa a 3-a are meserii practice (construirea unei case, agricultura, gătitul), iar măsurarea apare dintr-o nevoie reală.`,
+school:`Copiii măsoară clasa în pași și palme și descoperă că pașii lor sunt diferiți de ai învățătorului. Așa înțeleg de ce oamenii au inventat metrul. Apoi cântăresc făină, coc pâine și măsoară apă.`,
+ex:`1 m = 100 cm · 1 km = 1000 m · 1 kg = 1000 g · 1 l = 1000 ml\n3 m = ? cm → 3 × 100 = 300 cm\n2 kg = ? g → 2 × 1000 = 2000 g\n2 ore = ? minute → 2 × 60 = 120 minute`,
+home:`Gătiți împreună după o rețetă cu grame și mililitri. Măsurați camera întâi în pași, apoi cu ruleta, în metri. Jocul „Măsuri”.`,
+mist:`Confuzia dintre 100 și 1000. Legați cuvintele: „centi” înseamnă sutime (100 de centimetri într-un metru), „kilo” înseamnă o mie.`},
+{id:"g3-bani",g:3,t:"Banii",games:["money"],
+what:`Lei și bani, prețuri, plata exactă și restul primit la cumpărături.`,
+why:`Banii sunt matematica din viața adevărată. La 9 ani copilul vrea să ia parte la lumea adulților, iar banii îi dau acest sentiment.`,
+school:`În clasă se face un mic „magazin” cu prețuri: copiii plătesc și dau rest. Uneori se vorbește și despre schimbul de mărfuri de dinainte de bani.`,
+ex:`Pâinea costă 7 lei. Plătești cu 10 lei. Restul: 10 − 7 = 3 lei.\nCum plătești exact 38 de lei? 20 + 10 + 5 + 2 + 1 = 38.`,
+home:`Lăsați copilul să plătească la piață și să verifice restul. Jocul „Magazinul piticului”.`,
+mist:`Copilul uită să verifice restul. Faceți din asta un obicei: „Cât trebuia să primim înapoi?”`},
+{id:"g3-ceas",g:3,t:"Ceasul și timpul",games:["clock","rhythm"],
+what:`Citirea ceasului cu ace, orele și minutele, zilele săptămânii, lunile și anotimpurile.`,
+why:`Ceasul este un cerc de șiruri: acul mare merge din 5 în 5 minute, adică exact șirul lui 5 învățat în ritm. Timpul se leagă și de ritmurile naturii, foarte importante în Waldorf.`,
+school:`Copiii construiesc un ceas din carton, merg în cerc ca acele ceasului și numără minutele din 5 în 5.`,
+ex:`Acul mic la 3, acul mare la 4: 4 × 5 = 20 de minute → ora 3:20.\nAcul mare la 9: 9 × 5 = 45 de minute.`,
+home:`Întrebați des „Cât e ceasul?” pe un ceas cu ace. Jocul „Ceasul”.`,
+mist:`Inversarea acelor. Spuneți: „acul mic arată ora, pentru că merge încet; acul mare arată minutele”.`},
+{id:"g3-rest",g:3,t:"Împărțirea cu rest",games:["remainder"],
+what:`Împărțirea care nu „iese” exact: 17 : 5 = 3 rest 2.`,
+why:`În viață lucrurile se împart rar perfect. Copilul vede restul concret, în castanele care îi rămân în mână.`,
+school:`Piticul Împarte dă castane prietenilor și îi rămân câteva. Copiii scriu: 17 = 3 × 5 + 2.`,
+ex:`17 castane la 5 prieteni:\n1. Fiecare primește câte 1: am dat 5, rămân 12.\n2. Încă o tură: am dat 10, rămân 7.\n3. Încă o tură: am dat 15, rămân 2.\n4. Fiecare are 3, rămân 2. Deci 17 : 5 = 3 rest 2.\nVerificare: 3 × 5 + 2 = 17.`,
+home:`Împărțiți bomboane sau fructe: „Câte primește fiecare și câte rămân?” Jocul „Împărțirea cu rest”.`,
+mist:`Restul mai mare decât numărul de prieteni (17 : 5 = 2 rest 7). Regula: dacă restul ajunge pentru încă o tură, mai dai o tură.`},
+{id:"g3-scris",g:3,t:"Calculul în scris",games:["gnomes","gaps"],
+what:`Adunarea și scăderea în coloană, cu trecere peste ordin, și începutul înmulțirii în scris.`,
+why:`Acum, după ce copilul a înțeles operațiile prin povești și mișcare, primește și metoda scrisă. Unitățile, zecile și sutele din clasa a 2-a devin coloane.`,
+school:`Numerele se scriu unul sub altul, în coloane colorate (unități, zeci, sute). Când la unități suma trece de 10, „un mănunchi” trece la zeci.`,
+ex:`247 + 385:\n1. Unități: 7 + 5 = 12 → scriem 2, trecem 1 la zeci.\n2. Zeci: 4 + 8 + 1 = 13 → scriem 3, trecem 1 la sute.\n3. Sute: 2 + 3 + 1 = 6.\nRezultat: 632.`,
+home:`Verificați împreună bonul de la magazin. O problemă pe zi e de ajuns.`,
+mist:`Uită cifra trecută peste ordin. Scrieți-o mic, deasupra coloanei următoare.`},
+{id:"g4-fractii",g:4,t:"Fracțiile: împărțirea pâinii",games:["fractions"],
+what:`Ce este o fracție: o parte dintr-un întreg. 1/2, 1/3, 1/4, 3/4; numărătorul și numitorul.`,
+why:`În Waldorf fracțiile vin în clasa a 4-a, când copilul de 10 ani se simte tot mai mult o parte separată de întreg. Din nou se pornește de la întreg: o pâine, un măr, o plăcintă.`,
+school:`Învățătorul rupe o pâine în fața clasei, copiii împart mere și desenează în caiet cercuri împărțite. Numitorul spune în câte părți s-a rupt întregul, numărătorul câte părți luăm.`,
+ex:`O plăcintă tăiată în 8 felii; mănânci 3 → ai mâncat 3/8.\nRămân 5/8. Împreună: 3/8 + 5/8 = 8/8 = 1 întreg.`,
+home:`La masă: tăiați plăcinta și întrebați „Ce parte ai luat?” Jocul „Fracțiile”.`,
+mist:`Copilul crede că 1/8 e mai mare decât 1/4, pentru că 8 e mai mare decât 4. Arătați pe plăcintă: cu cât sunt mai multe felii, cu atât fiecare e mai mică.`},
+{id:"g4-egale",g:4,t:"Fracții egale",games:["fraceq"],
+what:`Fracții care arată aceeași parte: 1/2 = 2/4 = 3/6 = 4/8. Amplificarea și simplificarea.`,
+why:`Copilul vede că același întreg poate fi tăiat diferit, iar partea rămâne aceeași. E tot ideea „de la întreg la părți”.`,
+school:`Benzi de hârtie împărțite în 2, 4 și 8 se pun una sub alta, iar copiii le compară.`,
+ex:`1/2 → înmulțim sus și jos cu 3 → 3/6. E aceeași parte.\n6/8 → împărțim sus și jos cu 2 → 3/4.`,
+home:`Îndoiți o foaie în 2, apoi în 4, apoi în 8 și colorați de fiecare dată jumătate. Jocul „Fracții egale”.`,
+mist:`Adună în loc să înmulțească: din 1/2 face 2/3 (a adunat 1 sus și jos). Nu e egal! Arătați pe desen.`},
+{id:"g4-divizori",g:4,t:"Multipli și divizori",games:["divisors","gaps"],
+what:`Multiplii unui număr sunt chiar șirul lui: multiplii lui 4 sunt 4, 8, 12… Divizorii lui 12 sunt numerele care îl împart exact: 1, 2, 3, 4, 6, 12.`,
+why:`Șirurile învățate în ritm în clasele 1–2 primesc acum un nume. Divizorii pregătesc simplificarea fracțiilor.`,
+school:`Copiii așază 12 castane în dreptunghiuri: 1 × 12, 2 × 6, 3 × 4. Fiecare dreptunghi arată doi divizori.`,
+ex:`Divizorii lui 18:\n1 × 18, 2 × 9, 3 × 6 → 1, 2, 3, 6, 9, 18.\n4 nu e divizor: 18 : 4 = 4 rest 2.`,
+home:`Cu nasturi: „În câte feluri putem așeza 24 de nasturi în rânduri egale?” Jocul „Divizori”.`,
+mist:`Uită de 1 și de numărul însuși. Amintiți: orice număr se împarte la 1 și la el însuși.`},
+{id:"g4-intalnire",g:4,t:"Șiruri care se întâlnesc",games:["meet","rhythm"],
+what:`Cel mai mic multiplu comun: primul număr în care se întâlnesc două șiruri.`,
+why:`Copilul vede cu ochii lui că șirul lui 4 (4, 8, 12…) și șirul lui 6 (6, 12…) se întâlnesc la 12. Așa va găsi numitorul comun când adună fracții.`,
+school:`Doi copii merg în cerc, unul din 4 în 4 pietre, celălalt din 6 în 6. Unde calcă amândoi pe aceeași piatră, acolo e întâlnirea.`,
+ex:`Șirul lui 4: 4, 8, 12, 16, 20, 24\nȘirul lui 6: 6, 12, 18, 24\nSe întâlnesc prima dată la 12 (și din nou la 24).\nFolosire: 1/4 + 1/6 = 3/12 + 2/12 = 5/12.`,
+home:`Doi membri ai familiei bat din palme pe șiruri diferite; ascultați când bat împreună. Jocul „Șiruri care se întâlnesc”.`,
+mist:`Alege orice număr comun, nu pe cel mai mic. Întrebați: „E primul loc unde se întâlnesc?”`},
+{id:"g5-zecimale",g:5,t:"Numerele zecimale",games:["compare","fracdec"],
+what:`Zecimile și sutimile: 0,1; 0,25; 3,7. Virgula desparte întregii de părți.`,
+why:`Zecimalele sunt fracții cu numitorul 10, 100 sau 1000. Copilul leagă fracțiile din clasa a 4-a de unitățile, zecile și sutele, dar de partea cealaltă a virgulei.`,
+school:`Tabelul pozițiilor se extinde la dreapta: unități | zecimi | sutimi. Banii și metrul sunt exemplele principale: 1,25 lei; 1,75 m.`,
+ex:`0,5 = 5/10 = 1/2\n0,25 = 25/100 = 1/4\n1,75 m = 1 m și 75 cm\nCare e mai mare, 0,5 sau 0,45? Scriem 0,50 și 0,45: 50 de sutimi sunt mai mult decât 45, deci 0,5.`,
+home:`Prețurile din magazin, înălțimea copilului în metri (de exemplu 1,38 m), cântarul de bucătărie. Jocurile „Compară zecimalele” și „Fracție și zecimală”.`,
+mist:`Crede că 0,45 e mai mare decât 0,5 pentru că 45 e mai mare decât 5. Adăugați un zero: 0,50 față de 0,45.`},
+{id:"g5-siruri",g:5,t:"Șiruri cu zecimale",games:["gaps","path"],
+what:`Același numărat ritmic, dar cu pași zecimali: 0,5; 1; 1,5; 2… sau 0,25; 0,5; 0,75; 1…`,
+why:`Copilul regăsește ritmul din clasa întâi și vede că zecimalele urmează aceleași reguli ca numerele întregi.`,
+school:`Numărat în cerc din 0,5 în 0,5, apoi din 0,25 în 0,25, legat de bani (monedele de 25 și 50 de bani).`,
+ex:`Din 0,25 în 0,25: 0,25; 0,5; 0,75; 1; 1,25; 1,5\nPatru pași de 0,25 fac un întreg, cum patru monede de 25 de bani fac 1 leu.`,
+home:`Numărați monede de 25 și 50 de bani. Jocurile „Șirul cu goluri” și „Poteca piticului” la clasa a 5-a.`,
+mist:`După 0,9 spune „0,10”. Explicați: 10 zecimi fac un întreg, deci după 0,9 vine 1.`},
+{id:"g5-geometrie",g:5,t:"Geometria desenată liber",games:["geometry"],
+what:`Cercul, pătratul, triunghiul, stelele și împărțirea cercului, desenate cu mâna liberă, fără riglă și compas.`,
+why:`În Waldorf geometria vine după ani de „desen de forme” din clasele mici. Mâna și ochiul simt forma înainte ca mintea s-o definească. Rigla și compasul vin de obicei în clasa a 6-a.`,
+school:`Copiii desenează cercuri mari pe tablă și în caiet, împart cercul în 6 sau 12 părți, fac stele și rozete colorate. Se vorbește și despre matematicienii Greciei antice, legat de epoca de istorie.`,
+ex:`Steaua cu 5 colțuri: 5 puncte pe un cerc; unești fiecare punct cu al doilea de lângă el (ca la steaua înmulțirii, dar cu 5 puncte).\nPătratul: 4 laturi egale și 4 colțuri drepte.`,
+home:`Desenați împreună cercuri cât mai rotunde, fără compas. Căutați forme în natură: flori cu 5 petale, faguri cu 6 laturi. Jocul „Forme cu mâna liberă”.`,
+mist:`Graba. Desenul liber cere încetineală: mai bine un cerc frumos decât zece strâmbe.`},
+{id:"g5-recap",g:5,t:"Recapitulare: operații cu numere mari",games:["gnomes"],
+what:`Cele 4 operații cu numere mari și cu zecimale, probleme din viață, verificarea rezultatului.`,
+why:`În multe școli Waldorf clasa a 5-a e văzută ca un echilibru al copilăriei: se adună tot ce s-a învățat, înainte de gândirea mai abstractă din clasa a 6-a.`,
+school:`Probleme mai lungi, cu mai mulți pași, și estimare înainte de calcul.`,
+ex:`Un caiet costă 12,50 lei. Cât costă 4 caiete?\nEstimare: aproape 50 de lei.\nCalcul: 12 × 4 = 48; 0,50 × 4 = 2; total 50 de lei.`,
+home:`Faceți împreună un mic buget de cumpărături. Jocul „Cei 4 pitici”.`,
+mist:`Nu estimează și nu observă un rezultat absurd. Întrebați mereu: „Are sens?”`});
+
+const GAMES={1:["rhythm","gaps","path","parts","gnomes","roman"],2:["rhythm","gaps","path","star","gnomes","parity","parts"],3:["clock","money","remainder","measures","rhythm","gaps","path","gnomes"],4:["fractions","fraceq","meet","divisors","rhythm","gaps","gnomes"],5:["compare","fracdec","gaps","path","geometry","gnomes"]};
+const STEPS={1:[1,2,3,5,10],2:[2,3,4,5,6,7,8,9,10,11,12],3:[2,3,4,5,6,7,8,9,10,11,12,15,20,25],4:[2,3,4,5,6,7,8,9,10,11,12,15,20,25],5:[0.1,0.2,0.25,0.5,1.5,2.5],r:[2,3,4,5,6,7,8,9,10,11,12],star:[2,3,4,5,6,7,8,9,11,12]};
+const BADGE={rhythm:["1·2·3","#d64a3a"],gaps:["3 _ 9","#3f7cc0"],path:["→ ○ ○","#4c9a64"],star:["✶","#7a5bb5"],parts:["12=","#b27a3c"],gnomes:["+ −","#e09a1f"],roman:["XII","#2d6f7a"],parity:["2 | 1","#c0507a"],clock:["3:20","#2d6f7a"],money:["lei","#b27a3c"],remainder:["r 2","#7a5bb5"],measures:["m cm","#4c9a64"],fractions:["3/4","#d64a3a"],fraceq:["½=²⁄₄","#3f7cc0"],meet:["12","#c0507a"],divisors:["÷","#e09a1f"],compare:["0,5 >","#3f7cc0"],fracdec:["½ 0,5","#2d6f7a"],geometry:["○ △","#7a5bb5"]};
+const SK={parts:"parts",gnomes:"gn",roman:"roman",parity:"parity",clock:"clock",money:"money",remainder:"rem",measures:"meas",fractions:"frac",fraceq:"feq",meet:"lcm",divisors:"div",compare:"cmp",fracdec:"fd",geometry:"geo"};
+const L2={
+ro:{g_clock:"Ceasul",g_clock_d:"Citește ora; minutele merg din 5 în 5",g_money:"Magazinul piticului",g_money_d:"Plătește exact cu monede și bancnote",g_remainder:"Împărțirea cu rest",g_remainder_d:"Câte primește fiecare și câte rămân",g_measures:"Măsuri",g_measures_d:"Metri, grame, litri, minute",g_fractions:"Fracțiile",g_fractions_d:"Ce parte din plăcintă e colorată?",g_fraceq:"Fracții egale",g_fraceq_d:"Găsește fracția care arată la fel",g_meet:"Șiruri care se întâlnesc",g_meet_d:"Unde se întâlnesc prima dată două șiruri?",g_divisors:"Divizori",g_divisors_d:"Alege toate numerele care îl împart exact",g_compare:"Compară zecimalele",g_compare_d:"Care număr e mai mare?",g_fracdec:"Fracție și zecimală",g_fracdec_d:"1/2 = 0,5: găsește perechea",g_geometry:"Forme cu mâna liberă",g_geometry_d:"Desenează cercuri, pătrate și stele",
+clock_q:"Cât arată ceasul?",clock_hint:"Acul mare: din 5 în 5 minute",cur:"lei",money_q:"Plătește exact {a} lei",money_sum:"Ai pus {a} lei",tooMuch:"Prea mult! Atinge o monedă de jos ca s-o iei înapoi.",clear:"Ia tot înapoi",
+rem_q:"{a} castane la {b} prieteni. Câte primește fiecare și câte rămân?",rem_opt:"câte {q}, rest {r}",frac_q:"Ce parte este colorată?",feq_q:"Care fracție este egală cu {f}?",
+meet_q:"Șirul lui {a} și șirul lui {b}: atinge primul număr în care se întâlnesc.",meet_late:"Se întâlnesc aici, dar nu e prima dată",meet_no:"Acest număr nu e în ambele șiruri",
+div_q:"Alege toți divizorii lui {n}",check:"Verifică",div_missing:"Mai lipsesc: {a}",div_wrong:"Nu sunt divizori: {a}",cmp_q:"Care este mai mare?",fd_q:"Care este egal cu {a}?",
+geo_help:"Desenează cu degetul peste forma din fundal, încet și liniștit.",geo_clear:"Șterge",geo_next:"Altă formă",geo_done:"Gata",geo_more:"Mai desenează puțin",
+sh_circle:"Cercul",sh_square:"Pătratul",sh_tri:"Triunghiul",sh_star:"Steaua cu 5 colțuri",sh_hex:"Hexagonul",sh_spiral:"Spirala",
+u_m:"m",u_cm:"cm",u_km:"km",u_kg:"kg",u_g:"g",u_l:"l",u_ml:"ml",u_h:"ore",u_min:"min",u_s:"s",u_d:"zile",none:"încă niciunul"},
+ru:{g_clock:"Часы",g_clock_d:"Определи время; минуты идут через 5",g_money:"Лавка гномика",g_money_d:"Заплати точно монетами и купюрами",g_remainder:"Деление с остатком",g_remainder_d:"Сколько получит каждый и сколько останется",g_measures:"Меры",g_measures_d:"Метры, граммы, литры, минуты",g_fractions:"Дроби",g_fractions_d:"Какая часть пирога закрашена?",g_fraceq:"Равные дроби",g_fraceq_d:"Найди дробь, равную данной",g_meet:"Встреча рядов",g_meet_d:"Где два ряда встречаются впервые?",g_divisors:"Делители",g_divisors_d:"Выбери все числа, на которые оно делится",g_compare:"Сравни десятичные",g_compare_d:"Какое число больше?",g_fracdec:"Дробь и десятичная",g_fracdec_d:"1/2 = 0,5: найди пару",g_geometry:"Формы от руки",g_geometry_d:"Рисуй круги, квадраты и звёзды",
+clock_q:"Который час?",clock_hint:"Большая стрелка: через 5 минут",cur:"лей",money_q:"Заплати ровно {a} лей",money_sum:"Положено {a} лей",tooMuch:"Слишком много! Нажми на монету внизу, чтобы забрать её.",clear:"Забрать всё",
+rem_q:"{a} каштанов на {b} друзей. Сколько получит каждый и сколько останется?",rem_opt:"по {q}, остаток {r}",frac_q:"Какая часть закрашена?",feq_q:"Какая дробь равна {f}?",
+meet_q:"Ряд {a} и ряд {b}: нажми первое число, где они встречаются.",meet_late:"Здесь они встречаются, но не впервые",meet_no:"Этого числа нет в обоих рядах",
+div_q:"Выбери все делители числа {n}",check:"Проверить",div_missing:"Не хватает: {a}",div_wrong:"Не делители: {a}",cmp_q:"Какое больше?",fd_q:"Что равно {a}?",
+geo_help:"Рисуй пальцем поверх формы на фоне, медленно и спокойно.",geo_clear:"Стереть",geo_next:"Другая форма",geo_done:"Готово",geo_more:"Порисуй ещё немного",
+sh_circle:"Круг",sh_square:"Квадрат",sh_tri:"Треугольник",sh_star:"Пятиконечная звезда",sh_hex:"Шестиугольник",sh_spiral:"Спираль",
+u_m:"м",u_cm:"см",u_km:"км",u_kg:"кг",u_g:"г",u_l:"л",u_ml:"мл",u_h:"ч",u_min:"мин",u_s:"с",u_d:"дн.",none:"пока нет"},
+en:{g_clock:"The clock",g_clock_d:"Read the time; minutes go in 5s",g_money:"The gnome's shop",g_money_d:"Pay the exact amount with coins and notes",g_remainder:"Division with remainder",g_remainder_d:"How many each gets and how many are left",g_measures:"Measures",g_measures_d:"Metres, grams, litres, minutes",g_fractions:"Fractions",g_fractions_d:"Which part of the pie is coloured?",g_fraceq:"Equal fractions",g_fraceq_d:"Find the fraction that shows the same amount",g_meet:"Meeting sequences",g_meet_d:"Where do two sequences first meet?",g_divisors:"Divisors",g_divisors_d:"Pick every number that divides it exactly",g_compare:"Compare decimals",g_compare_d:"Which number is larger?",g_fracdec:"Fraction and decimal",g_fracdec_d:"1/2 = 0.5: find the match",g_geometry:"Freehand shapes",g_geometry_d:"Draw circles, squares and stars",
+clock_q:"What time is it?",clock_hint:"The long hand: 5 minutes at a time",cur:"lei",money_q:"Pay exactly {a} lei",money_sum:"You put in {a} lei",tooMuch:"Too much! Tap a coin below to take it back.",clear:"Take all back",
+rem_q:"{a} chestnuts for {b} friends. How many does each get, and how many are left?",rem_opt:"{q} each, {r} left",frac_q:"Which part is coloured?",feq_q:"Which fraction equals {f}?",
+meet_q:"The {a} sequence and the {b} sequence: tap the first number where they meet.",meet_late:"They meet here, but not for the first time",meet_no:"This number isn't in both sequences",
+div_q:"Pick all divisors of {n}",check:"Check",div_missing:"Still missing: {a}",div_wrong:"Not divisors: {a}",cmp_q:"Which is larger?",fd_q:"Which equals {a}?",
+geo_help:"Draw with your finger over the faint shape, slowly and calmly.",geo_clear:"Clear",geo_next:"Another shape",geo_done:"Done",geo_more:"Draw a little more",
+sh_circle:"Circle",sh_square:"Square",sh_tri:"Triangle",sh_star:"Five-pointed star",sh_hex:"Hexagon",sh_spiral:"Spiral",
+u_m:"m",u_cm:"cm",u_km:"km",u_kg:"kg",u_g:"g",u_l:"l",u_ml:"ml",u_h:"h",u_min:"min",u_s:"s",u_d:"days",none:"none yet"}};
+for(const k in L2)Object.assign(L[k],L2[k]);
+const GN={plus:"#4c9a64",minus:"#3f7cc0",times:"#d64a3a",div:"#e09a1f"};
+
+/* ---------- utilitare ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const nl=s=>s.split("\n").map(x=>`<p>${esc(x)}</p>`).join("");
+const R2=x=>Math.round(x*100)/100;
+const fmt=x=>S.lang==="en"?String(x):String(x).replace(".",",");
+function opts(ans,step,n){ans=R2(ans);const dec=ans%1!==0||step%1!==0,c=dec?[ans+step,ans-step,ans+.1,ans-.1,ans+1,ans*10,ans+step*2]:[ans+1,ans-1,ans+step,ans-step,ans+10,ans-10,ans+2,ans-2];const s=new Set([ans]);for(let x of shuffle(c)){x=R2(x);if(s.size>=n)break;if(x>=0)s.add(x)}let k=3;while(s.size<n)s.add(R2(ans+k++));return shuffle([...s])}
+const frH=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+function pie(n,k,w){const c=60,r=54;let p="";for(let i=0;i<n;i++){const a1=(-90+i*360/n)*Math.PI/180,a2=(-90+(i+1)*360/n)*Math.PI/180;p+=`<path d="M${c} ${c} L${(c+r*Math.cos(a1)).toFixed(1)} ${(c+r*Math.sin(a1)).toFixed(1)} A${r} ${r} 0 0 1 ${(c+r*Math.cos(a2)).toFixed(1)} ${(c+r*Math.sin(a2)).toFixed(1)}Z" fill="${i<k?"#e09a1f":"#f6ead2"}" stroke="#8a5a2b" stroke-width="2"/>`}return `<svg viewBox="0 0 120 120" width="${w}" height="${w}" aria-hidden="true">${p}</svg>`}
+
+let S={lang:"ro",voice:false,limit:0,kids:[],cur:null};
+try{const d=JSON.parse(localStorage.getItem("caleaNumerelor")||"null");if(d)S=Object.assign(S,d)}catch(e){}
+const save=()=>{try{localStorage.setItem("caleaNumerelor",JSON.stringify(S))}catch(e){}};
+const kid=()=>S.kids.find(k=>k.id===S.cur)||null;
+function t(k,v){let s=(L[S.lang]&&L[S.lang][k]);if(s===undefined)s=L.ro[k];if(s===undefined)s=k;if(v)for(const x in v)s=s.split("{"+x+"}").join(v[x]);return s}
+
+let V={view:"home",p:{}},cleanup=null,after=null,playStart=null,confirmKey=null;
+function go(view,p){if(cleanup){cleanup();cleanup=null}V={view,p:p||{}};render();window.scrollTo(0,0)}
+function render(){
+  document.documentElement.lang=S.lang;$("#appName").textContent=t("app");document.title=t("app");
+  document.querySelectorAll("#langs button").forEach(b=>b.classList.toggle("on",b.dataset.l===S.lang));
+  const navMap={home:"home",parent:"parent",topic:"parent",method:"parent",child:"child",game:"child",garden:"garden",settings:"settings"};
+  document.querySelectorAll("#nav button").forEach(b=>{b.classList.toggle("on",b.dataset.n===navMap[V.view]);b.querySelector("span").textContent=t("nav_"+b.dataset.n)});
+  if((V.view==="child"||V.view==="game")&&S.limit&&!playStart)playStart=Date.now();
+  $("#app").innerHTML=VIEWS[V.view](V.p);
+  if(after){const f=after;after=null;f()}
+}
+let toastT;function toast(s){const e=$("#toast");e.textContent=s;e.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("show"),1700)}
+
+/* sunet */
+let AC=null;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
+function beep(f,d,g,type){const a=ac();if(!a)return;try{const o=a.createOscillator(),v=a.createGain();o.type=type||"sine";o.frequency.value=f;v.gain.setValueAtTime(g,a.currentTime);v.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.connect(v);v.connect(a.destination);o.start();o.stop(a.currentTime+d)}catch(e){}}
+const tick=()=>beep(700,.06,.06),drum=()=>beep(130,.28,.6,"triangle"),chime=()=>{beep(880,.15,.12);setTimeout(()=>beep(1320,.25,.1),120)},buzz=()=>beep(200,.15,.08,"square");
+function speak(x){if(!S.voice)return;const lg={ro:"ro-RO",ru:"ru-RU",en:"en-GB"}[S.lang];if(window.AndroidTTS){try{AndroidTTS.speak(String(x),lg)}catch(e){}return}if(!("speechSynthesis" in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(x));u.lang=lg;speechSynthesis.speak(u)}catch(e){}}
+
+function reward(key){const k=kid();chime();if(k){k.flowers=(k.flowers||0)+1;k.prog=k.prog||{};if(key)k.prog[key]=(k.prog[key]||0)+1;save();toast(t("newFlower"))}else toast(t("good"))}
+
+/* desene */
+function gnome(c){return `<rect x="16" y="54" width="28" height="22" rx="9" fill="${c}" opacity=".85"/><path d="M19 46 Q30 76 41 46 Q30 54 19 46Z" fill="#f4f1ea" stroke="#d9d2c4"/><circle cx="30" cy="42" r="10" fill="#f2c9a5"/><circle cx="26" cy="41" r="1.5" fill="#3a2c22"/><circle cx="34" cy="41" r="1.5" fill="#3a2c22"/><circle cx="30" cy="45" r="2.4" fill="#e3907a"/><path d="M30 2 L47 37 Q30 41 13 37Z" fill="${c}"/>`}
+const gnomeSvg=(c,w)=>`<svg viewBox="0 0 60 80" width="${w}" height="${w*4/3}" aria-hidden="true">${gnome(c)}</svg>`;
+const nut=`<svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M20 6 C32 6 36 20 32 30 C28 38 12 38 8 30 C4 20 8 6 20 6Z" fill="#8a4b22"/><path d="M11 14 C15 9 25 9 29 14" stroke="#c98a52" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="20" cy="6" r="2.5" fill="#5a2e12"/></svg>`;
+function heroSvg(){const st=[[40,150,3],[110,128,6],[175,142,9],[240,112,12],[300,122,15],[355,92,18]];
+ return `<svg viewBox="0 0 400 190" role="img" aria-label="stones 3 6 9 12"><path d="M0 120 Q100 90 200 115 T400 95 V190 H0Z" fill="#8cc17a"/><path d="M0 150 Q120 120 220 150 T400 130 V190 H0Z" fill="#6aa85d"/><circle cx="350" cy="36" r="22" fill="#fff6d6" opacity=".8"/>${st.map(([x,y,n],i)=>`<ellipse cx="${x}" cy="${y+5}" rx="26" ry="9" fill="#000" opacity=".12"/><ellipse cx="${x}" cy="${y}" rx="26" ry="14" fill="${i<4?"#fff":"#e8e2d6"}"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="700" fill="#2b2520">${i<4?n:"?"}</text>`).join("")}<g transform="translate(222 50) scale(.75)">${gnome("#d64a3a")}</g></svg>`}
+const back=(v,p)=>`<button class="back" data-act="go" data-v="${v}" ${p||""}>${t("back")}</button>`;
+const gradeTabs=(v,g)=>`<div class="tabs5">${[1,2,3,4,5].map(n=>`<button class="${n===g?"on":""}" data-act="go" data-v="${v}" data-g="${n}">${t("grade",{n})}</button>`).join("")}</div>`;
+const curGrade=p=>+(p.g||(kid()&&kid().grade)||1);
+
+/* ---------- pagini ---------- */
+const VIEWS={
+home(){
+ const ks=S.kids.map(k=>`<button class="chip ${k.id===S.cur?"on":""}" data-act="pick" data-id="${k.id}">${esc(k.name)} · ${t("grade",{n:k.grade})}</button>`).join("");
+ return `<div class="hero" style="margin:0 -16px;padding:14px 16px 0"><h1>${t("heroTitle")}</h1><p>${t("heroTxt")}</p>${heroSvg()}</div>
+ <div class="big"><button class="bp" data-act="go" data-v="parent"><b>${t("forParent")}</b><span>${t("forParentTxt")}</span></button><button class="bc" data-act="go" data-v="child"><b>${t("forChild")}</b><span>${t("forChildTxt")}</span></button></div>
+ <div class="card"><h3>${t("who")}</h3><div class="chips">${ks}<button class="chip" data-act="addform">${t("addChild")}</button></div><div id="addBox"></div></div>
+ <button class="item" data-act="go" data-v="method"><span class="badge" style="background:var(--sky)">W</span><div><b>${t("method")}</b><span>${t("methodTxt")}</span></div></button>`},
+method(){return `${back("parent")}<h2>${t("method")}</h2>${S.lang!=="ro"?`<div class="note">${t("roOnly")}</div>`:""}<div class="card">${METHOD.map(x=>`<p>${esc(x)}</p>`).join("")}</div>`},
+parent(p){const g=curGrade(p);
+ const body=`<div class="list">${TOPICS.filter(x=>x.g===g).map((x,i)=>`<button class="item" data-act="go" data-v="topic" data-id="${x.id}"><span class="badge" style="background:${["#3f7cc0","#4c9a64","#d64a3a","#e09a1f","#7a5bb5"][i%5]}">${i+1}</span><div><b>${esc(x.t)}</b><span>${x.games.map(k=>t("g_"+k)).join(" · ")}</span></div></button>`).join("")}</div>`;
+ return `${gradeTabs("parent",g)}${S.lang!=="ro"?`<div class="note">${t("roOnly")}</div>`:""}<button class="item" data-act="go" data-v="method" style="margin-top:8px"><span class="badge" style="background:var(--sky)">W</span><div><b>${t("method")}</b><span>${t("methodTxt")}</span></div></button>${body}`},
+topic(p){const x=TOPICS.find(y=>y.id===p.id);if(!x)return VIEWS.parent({});
+ const sec=(k,v,cls)=>`<div class="sec"><h3>${t(k)}</h3><div class="${cls||""}">${nl(v)}</div></div>`;
+ return `${back("parent",`data-g="${x.g}"`)}<p class="muted">${t("grade",{n:x.g})}</p><h2>${esc(x.t)}</h2>${S.lang!=="ro"?`<div class="note">${t("roOnly")}</div>`:""}
+ ${sec("sec_what",x.what)}${sec("sec_why",x.why)}${sec("sec_school",x.school)}${sec("sec_ex",x.ex,"ex")}${sec("sec_home",x.home)}${sec("sec_mist",x.mist)}
+ <h3>${t("gamesFor")}</h3><div class="list">${x.games.map(k=>gameItem(k,x.g)).join("")}</div>`},
+child(p){const g=curGrade(p),k=kid();
+ const head=k?`<p class="muted">${esc(k.name)} · 🌼 ${t("flowers",{n:k.flowers||0})}</p>`:`<div class="note">${t("noKid")}</div>`;
+ const body=`<div class="list">${GAMES[g].map(x=>gameItem(x,g)).join("")}</div>`;
+ return `${gradeTabs("child",g)}${head}${body}`},
+game(p){return GAME[p.id](p)},
+garden(){const k=kid();if(!k)return `<h2>${t("garden")}</h2><div class="note">${t("noKid")}</div>`;
+ const n=k.flowers||0,pr=k.prog||{};
+ const cells=Array.from({length:12},(_,i)=>{const m=i+1,s=(pr["r"+m]||0)+(pr["s"+m]||0)+(pr["p"+m]||0)+(pr["t"+m]||0),c=s>=4?"k":s>=1?"l":"";return `<div class="${c}">${m}<small>${t(s>=4?"st_k":s>=1?"st_l":"st_n")}</small></div>`}).join("");
+ const other=Object.keys(SK).filter(x=>pr[SK[x]]).map(x=>`<span class="chip">${t("g_"+x)}: ${pr[SK[x]]}</span>`).join("")||`<p class="muted">${t("none")}</p>`;
+ return `<h2>${t("gardenOf",{n:esc(k.name)})}</h2><p class="muted">${t("flowers",{n})}${n?"":" · "+t("gardenEmpty")}</p><div class="card" style="padding:0;overflow:hidden">${gardenSvg(n)}</div>
+ <h3>${t("progress")}</h3><div class="prog">${cells}</div><h3>${t("skills")}</h3><div class="chips">${other}</div>`},
+settings(){
+ const lim=[0,10,15,20,30].map(m=>`<button class="${S.limit===m?"on":""}" data-act="limit" data-m="${m}">${m?t("min",{n:m}):t("limitOff")}</button>`).join("");
+ const ks=S.kids.map(k=>`<div class="item" style="justify-content:space-between"><div><b>${esc(k.name)}</b><span>${t("grade",{n:k.grade})} · ${t("flowers",{n:k.flowers||0})}</span></div><div class="row"><select data-act="kgrade" data-id="${k.id}" aria-label="${t("grade",{n:""})}">${[1,2,3,4,5].map(g=>`<option value="${g}" ${g===k.grade?"selected":""}>${t("grade",{n:g})}</option>`).join("")}</select><button class="btn ghost" data-act="kreset" data-id="${k.id}">${confirmKey==="r"+k.id?t("sure"):t("resetProg")}</button><button class="btn red" data-act="kdel" data-id="${k.id}">${confirmKey==="d"+k.id?t("sure"):t("del")}</button></div></div>`).join("");
+ return `<h2>${t("nav_settings")}</h2>
+ <span class="lbl">${t("lang")}</span><div class="seg"><button class="${S.lang==="ro"?"on":""}" data-act="lang" data-l="ro">Română</button><button class="${S.lang==="ru"?"on":""}" data-act="lang" data-l="ru">Русский</button><button class="${S.lang==="en"?"on":""}" data-act="lang" data-l="en">English</button></div>
+ <span class="lbl">${t("voice")}</span><div class="seg"><button class="${!S.voice?"on":""}" data-act="voice" data-on="0">${t("voiceOff")}</button><button class="${S.voice?"on":""}" data-act="voice" data-on="1">${t("voiceOn")}</button></div>
+ ${S.voice?`<button class="btn ghost" data-act="vtest">${t("voiceTest")}</button>`:""}<p class="muted">${t("voiceNote")}</p>
+ <span class="lbl">${t("limit")}</span><div class="seg" style="flex-wrap:wrap">${lim}</div>
+ <span class="lbl">${t("kids")}</span><div class="list">${ks||`<p class="muted">${t("noKid")}</p>`}</div>
+ <p class="muted">${t("local")}</p>`}
+};
+function gameItem(k,g){return `<button class="item" data-act="go" data-v="game" data-id="${k}" data-g="${g}"><span class="badge" style="background:${BADGE[k][1]}">${BADGE[k][0]}</span><div><b>${t("g_"+k)}</b><span>${t("g_"+k+"_d")}</span></div></button>`}
+function gardenSvg(n){let seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;const cols=["#d64a3a","#f2b632","#7a5bb5","#3f7cc0","#e07fa8","#fff"];let f="";
+ for(let i=0;i<Math.min(n,90);i++){const x=20+r()*360,y=110+r()*100,h=24+r()*24,c=cols[i%cols.length],s=.8+r()*.5;
+  f+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(2)})"><path d="M0 0 V${-h}" stroke="#3d7a45" stroke-width="2.5"/><ellipse cx="5" cy="${-h/2}" rx="6" ry="3" fill="#4c9a64"/>${[0,72,144,216,288].map(a=>`<circle cx="${(7*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(-h+7*Math.sin(a*Math.PI/180)).toFixed(1)}" r="5.5" fill="${c}" stroke="#0002"/>`).join("")}<circle cx="0" cy="${-h}" r="4" fill="#f2b632" stroke="#b27a3c"/></g>`}
+ return `<svg viewBox="0 0 400 230" style="display:block;width:100%;height:auto"><rect width="400" height="230" fill="#cfe6f5"/><circle cx="60" cy="40" r="20" fill="#f2b632"/><path d="M0 100 Q200 70 400 100 V230 H0Z" fill="#8cc17a"/>${f}</svg>`}
+
+/* ---------- jocuri ---------- */
+const stepChooser=(id,g,list)=>`${back("child",`data-g="${g}"`)}<h2>${t("g_"+id)}</h2><p class="help">${t("chooseStep")}</p><div class="stepgrid">${list.map(n=>`<button data-act="go" data-v="game" data-id="${id}" data-g="${g}" data-n="${n}">${fmt(n)}<small>${t("stepOf",{n:fmt(n)})}</small></button>`).join("")}</div>`;
+const gHead=(id,g,n)=>`${back(n?"game":"child",n?`data-id="${id}" data-g="${g}"`:`data-g="${g}"`)}<h2>${t("g_"+id)}${n?" · "+fmt(n):""}</h2>`;
+let R={},G={};
+const GAME={
+rhythm(p){const g=+p.g,n=+p.n;if(!n)return stepChooser("rhythm",g,g>=3?STEPS.r:STEPS[g]);
+ R={n,g,max:n===1?20:n*(g===1?10:12),ms:700,mode:"listen",i:0,hits:0,miss:0,extra:0,tapped:false,run:false,timer:null};
+ cleanup=()=>{clearInterval(R.timer);R.run=false};
+ return `<div class="gwrap">${gHead("rhythm",g,n)}<p class="help" id="rHelp">${t("r_listen")}</p>
+ <div><div class="seg" id="rMode"><button class="on" data-act="r-mode" data-m="listen">${t("listen")}</button><button data-act="r-mode" data-m="play">${t("play")}</button></div>
+ <div class="seg" id="rTempo"><button data-act="r-tempo" data-ms="950">${t("slow")}</button><button class="on" data-act="r-tempo" data-ms="700">${t("mid")}</button><button data-act="r-tempo" data-ms="520">${t("fast")}</button></div></div>
+ <div class="bigNum" id="rNum">·</div><div class="trail" id="rTrail"></div>
+ <button class="tap" id="rTap" data-act="r-tap" hidden>${t("tapHere")}</button>
+ <button class="btn" id="rGo" data-act="r-go">${t("start")}</button><div id="rStat" class="score"></div></div>`},
+gaps(p){const g=+p.g,n=+p.n;if(!n)return stepChooser("gaps",g,STEPS[g]);
+ G={id:"gaps",g,n,round:0,total:5,err:0};newGap();after=drawGap;
+ return `<div class="gwrap">${gHead("gaps",g,n)}<p class="help">${t("gaps_help")}</p><div id="gA"></div></div>`},
+path(p){const g=+p.g,n=+p.n;if(!n)return stepChooser("path",g,STEPS[g]);
+ const s=g===1?rnd(0,3)*n:rnd(0,4)*n;G={id:"path",g,n,nums:Array.from({length:8},(_,i)=>R2(s+i*n)),pos:0,err:0};after=drawPath;
+ return `<div class="gwrap">${gHead("path",g,n)}<p class="help">${t("path_help",{n:fmt(n)})}</p><div id="gA"></div></div>`},
+star(p){const g=+p.g,n=+p.n;if(!n)return stepChooser("star",g,STEPS.star);
+ G={id:"star",g,n,k:0,d:[0],err:0};after=drawStar;
+ return `<div class="gwrap">${gHead("star",g,n)}<p class="help">${t("star_help")}</p><div id="gA"></div></div>`},
+parts(p){const g=+p.g;G={id:"parts",g};newParts();after=drawParts;
+ return `<div class="gwrap">${gHead("parts",g)}<p class="help">${t("parts_help")}</p><div id="gA"></div></div>`},
+gnomes(p){const g=+p.g;
+ if(!p.op)return `${back("child",`data-g="${g}"`)}<h2>${t("g_gnomes")}</h2><div class="gn">${Object.keys(GN).map(o=>`<button data-act="go" data-v="game" data-id="gnomes" data-g="${g}" data-op="${o}">${gnomeSvg(GN[o],54)}<br>${t("gn_"+o)}<br><span class="muted">${t("gn_"+o+"_d")}</span></button>`).join("")}</div><button class="btn" style="width:100%" data-act="go" data-v="game" data-id="gnomes" data-g="${g}" data-op="all">${t("gn_all")}</button>`;
+ G={id:"gnomes",g,op:p.op,i:0,total:6,ok:0,lock:false};newGnome();after=drawGnome;
+ return `<div class="gwrap">${back("game",`data-id="gnomes" data-g="${g}"`)}<div id="gA"></div></div>`},
+roman(p){const g=+p.g;G={id:"roman",g,i:0,total:8,err:0,lock:false};newRoman();after=drawRoman;
+ return `<div class="gwrap">${gHead("roman",g)}<p class="help">${t("roman_hint")}</p><div id="gA"></div></div>`},
+parity(p){const g=+p.g;G={id:"parity",g,i:0,total:10,err:0,lock:false};G.x=rnd(1,g===1?20:100);after=drawParity;
+ return `<div class="gwrap">${gHead("parity",g)}<div id="gA"></div></div>`},
+clock:p=>quiz("clock",p,8,"clock",genClock,`<p class="help">${t("clock_hint")}</p>`),
+remainder:p=>quiz("remainder",p,6,"rem",genRem),
+measures:p=>quiz("measures",p,8,"meas",genMeas),
+fractions:p=>quiz("fractions",p,8,"frac",genFrac),
+fraceq:p=>quiz("fraceq",p,8,"feq",genFeq),
+compare:p=>quiz("compare",p,10,"cmp",genCmp),
+fracdec:p=>quiz("fracdec",p,8,"fd",genFd),
+money(p){const g=+p.g;G={id:"money",g,i:0,total:5,err:0,paid:[],T:rnd(7,99)};after=drawMoney;
+ return `<div class="gwrap">${gHead("money",g)}<div id="gA"></div></div>`},
+meet(p){const g=+p.g;G={id:"meet",g,i:0,total:5,err:0};newMeet();after=drawMeet;
+ return `<div class="gwrap">${gHead("meet",g)}<div id="gA"></div></div>`},
+divisors(p){const g=+p.g;G={id:"divisors",g,i:0,total:3,err:0};newDiv();after=drawDiv;
+ return `<div class="gwrap">${gHead("divisors",g)}<div id="gA"></div></div>`},
+geometry(p){const g=+p.g;G={id:"geometry",g,sh:0,len:0};after=drawGeo;
+ return `<div class="gwrap">${gHead("geometry",g)}<p class="help">${t("geo_help")}</p><div id="gA"></div></div>`}
+};
+/* joc generic cu variante */
+function quiz(id,p,total,key,gen,extra){const g=+p.g;G={id,g,i:0,total,err:0,key,gen,lock:false};G.q=gen(g);after=drawQ;return `<div class="gwrap">${gHead(id,g)}${extra||""}<div id="gA"></div></div>`}
+function drawQ(){const q=G.q;G.lock=false;area(`<p class="muted">${t("q",{a:G.i+1,b:G.total})}</p>${q.html}<div class="opts">${q.o.map(o=>`<button data-act="qp" data-v="${esc(o.v)}">${o.l}</button>`).join("")}</div>`)}
+function qPick(el){if(G.lock)return;G.lock=true;const ok=el.dataset.v===String(G.q.ans);
+ if(ok){el.classList.add("right");chime()}else{G.err++;el.classList.add("wrong");buzz();document.querySelectorAll('[data-act="qp"]').forEach(b=>{if(b.dataset.v===String(G.q.ans))b.classList.add("right")})}
+ if(G.q.say)speak(G.q.say);
+ const id=G.id;setTimeout(()=>{if(G.id!==id||!$("#gA"))return;G.i++;if(G.i>=G.total){const good=G.err<=2;area(endBox(good,t("correctN",{a:G.total-G.err,b:G.total}),`data-act="go" data-v="game" data-id="${G.id}" data-g="${G.g}"`));if(good)reward(G.key)}else{G.q=G.gen(G.g);drawQ()}},ok?900:1600)}
+function uniq(ans,cands,n,lab){const out=[ans],seen=new Set([String(ans)]);for(const c of shuffle(cands)){if(out.length>=n)break;if(c===null||c===undefined||seen.has(String(c)))continue;seen.add(String(c));out.push(c)}return shuffle(out).map(v=>({v:String(v),l:lab(v)}))}
+/* ceasul */
+function clockSvg(h,m){const c=100,ha=((h%12)+m/60)*30-90,ma=m*6-90,P=(a,r)=>[(c+r*Math.cos(a*Math.PI/180)).toFixed(1),(c+r*Math.sin(a*Math.PI/180)).toFixed(1)];
+ let nums="";for(let i=1;i<=12;i++){const [x,y]=P(i*30-90,72);nums+=`<text x="${x}" y="${+y+7}" text-anchor="middle" font-size="19" font-weight="700" fill="#2b2520">${i}</text>`}
+ let ticks="";for(let i=0;i<60;i++){const [x1,y1]=P(i*6-90,88),[x2,y2]=P(i*6-90,i%5?84:80);ticks+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#8a7a66" stroke-width="${i%5?1:2.5}"/>`}
+ const [hx,hy]=P(ha,46),[mx,my]=P(ma,74);
+ return `<div class="svgbox"><svg viewBox="0 0 200 200" style="max-width:260px"><circle cx="100" cy="100" r="95" fill="#fffaf0" stroke="#2d6f7a" stroke-width="6"/>${ticks}${nums}<line x1="100" y1="100" x2="${hx}" y2="${hy}" stroke="#2b2520" stroke-width="8" stroke-linecap="round"/><line x1="100" y1="100" x2="${mx}" y2="${my}" stroke="#d64a3a" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="6" fill="#2b2520"/></svg></div>`}
+function genClock(){const h=rnd(1,12),m=rnd(0,11)*5,f=(a,b)=>`${a}:${String(b).padStart(2,"0")}`,sw=m/5||12;
+ return {html:`<p class="score">${t("clock_q")}</p>${clockSvg(h,m)}`,ans:f(h,m),say:f(h,m),o:uniq(f(h,m),[f(sw,(h*5)%60),f(h,(m+5)%60),f(h%12+1,m),f(h,(m+55)%60),f(h===1?12:h-1,m)],4,v=>v)}}
+/* împărțirea cu rest */
+function genRem(g){const b=rnd(2,9),q=rnd(2,9),r=rnd(0,b-1),a=b*q+r,k=(x,y)=>x+"|"+y;
+ return {html:`<p class="story">${t("rem_q",{a,b})}</p><p class="score">${a} : ${b} = ?</p>`,ans:k(q,r),o:uniq(k(q,r),[q>1?k(q-1,r+b):null,k(q+1,r),k(q,(r+1)%b),r!==q?k(r,q):null,k(q,r+1)],4,v=>{const [x,y]=v.split("|");return `<span style="font-size:19px">${t("rem_opt",{q:x,r:y})}</span>`})}}
+/* măsuri */
+const CONV=[["m","cm",100],["km","m",1000],["kg","g",1000],["l","ml",1000],["h","min",60],["min","s",60],["d","h",24]];
+function genMeas(){const [u1,u2,f]=CONV[rnd(0,CONV.length-1)],a=rnd(2,9),ans=a*f;
+ return {html:`<p class="bigNum" style="font-size:44px;color:var(--ink)">${a} ${t("u_"+u1)} = ? ${t("u_"+u2)}</p>`,ans,say:`${a} ${t("u_"+u1)} = ${ans} ${t("u_"+u2)}`,o:uniq(ans,[a*f*10,f>=100?a*f/10:a*f+10,(a+1)*f,a*(f===60?100:f===24?12:f/10),a+f],4,v=>v)}}
+/* fracții */
+function genFrac(){const n=[2,3,4,5,6,8,10,12][rnd(0,7)],k=rnd(1,n-1),f=(a,b)=>a+"/"+b,lab=v=>{const [a,b]=v.split("/");return frH(a,b)};
+ return {html:`<p class="score">${t("frac_q")}</p><div>${pie(n,k,170)}</div>`,ans:f(k,n),o:uniq(f(k,n),[f(n-k,n),f(n,k),f(k,n+1),k+1<n?f(k+1,n):null,f(k+1,n+1)],4,lab)}}
+function genFeq(){const B=[[1,2],[1,3],[2,3],[1,4],[3,4],[1,5],[2,5],[3,5]][rnd(0,7)],[a,b]=B,m=rnd(2,5),f=(x,y)=>x+"/"+y,eq=(x,y)=>x*b===y*a;
+ const c=[[a+m,b+m],[a*m,b*m+1],[a*m+1,b*m],[a*m,b],[a+1,b+1],[a*m,b*(m+1)]].filter(([x,y])=>x<y&&!eq(x,y)).map(([x,y])=>f(x,y));
+ return {html:`<p class="score">${t("feq_q",{f:frH(a,b)})}</p><div>${pie(b,a,120)}</div>`,ans:f(a*m,b*m),o:uniq(f(a*m,b*m),c,4,v=>{const [x,y]=v.split("/");return frH(x,y)})}}
+/* zecimale */
+function genCmp(){let x,y;if(Math.random()<.5){x=rnd(2,9)/10;y=R2(x-.1+rnd(1,9)/100)}else{x=rnd(1,300)/100;y=rnd(1,300)/100}if(x===y)y=R2(y+.07);
+ const big=Math.max(x,y);return {html:`<p class="score">${t("cmp_q")}</p>`,ans:String(big),say:fmt(big),o:shuffle([x,y]).map(v=>({v:String(v),l:fmt(v)}))}}
+const FD=[["1/2",.5],["1/4",.25],["3/4",.75],["1/5",.2],["2/5",.4],["3/5",.6],["1/10",.1],["3/10",.3],["7/10",.7],["1/20",.05],["1/100",.01]];
+function genFd(){const i=rnd(0,FD.length-1),[fr,d]=FD[i],dir=rnd(0,1),others=FD.filter((_,j)=>j!==i);
+ if(!dir)return {html:`<p class="score">${t("fd_q",{a:frH(...fr.split("/"))})}</p>`,ans:String(d),o:uniq(d,others.map(x=>x[1]),4,v=>fmt(v))};
+ return {html:`<p class="score">${t("fd_q",{a:fmt(d)})}</p>`,ans:fr,o:uniq(fr,others.map(x=>x[0]),4,v=>frH(...v.split("/")))}}
+/* magazinul */
+const COINS=[1,2,5,10,20,50];
+const coinH=v=>v>=10?`<svg viewBox="0 0 64 36" width="64" height="36" aria-hidden="true"><rect x="1" y="1" width="62" height="34" rx="5" fill="${{10:"#c98a52",20:"#4c9a64",50:"#7a5bb5"}[v]}"/><text x="32" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">${v}</text></svg>`:`<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="${v===5?"#e0b64a":"#c9c4b8"}" stroke="#8a7a66" stroke-width="2"/><text x="20" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#2b2520">${v}</text></svg>`;
+function drawMoney(){const sum=G.paid.reduce((a,b)=>a+b,0);
+ area(`<p class="muted">${t("q",{a:G.i+1,b:G.total})}</p><div class="row" style="justify-content:center;gap:12px">${gnomeSvg("#e09a1f",50)}<p class="score">${t("money_q",{a:G.T})}</p></div>
+ <div class="coins">${COINS.map(v=>`<button data-act="coin" data-v="${v}" aria-label="${v}">${coinH(v)}</button>`).join("")}</div>
+ <div class="tray">${G.paid.map((v,i)=>`<button data-act="mrm" data-i="${i}" aria-label="${v}">${coinH(v)}</button>`).join("")}</div>
+ <p class="eq" style="color:${sum>G.T?"var(--bad)":"inherit"}">${t("money_sum",{a:sum})}</p>${G.paid.length?`<button class="btn ghost" data-act="mclr">${t("clear")}</button>`:""}`)}
+function coinAdd(v){if(G.lock)return;G.paid.push(v);tick();const sum=G.paid.reduce((a,b)=>a+b,0);drawMoney();
+ if(sum>G.T){G.err++;buzz();toast(t("tooMuch"));return}
+ if(sum===G.T){G.lock=true;chime();toast(t("good"));speak(G.T);setTimeout(()=>{if(G.id!=="money"||!$("#gA"))return;G.lock=false;G.i++;if(G.i>=G.total){const ok=G.err<=3;area(endBox(ok,`${G.total} / ${G.total}`,`data-act="go" data-v="game" data-id="money" data-g="${G.g}"`));if(ok)reward("money")}else{G.T=rnd(7,99);G.paid=[];drawMoney()}},1000)}}
+/* șiruri care se întâlnesc */
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function newMeet(){let a,b,l;do{a=rnd(2,10);b=rnd(2,10);l=a*b/gcd(a,b)}while(a===b||l>60||l===a||l===b);if(a>b)[a,b]=[b,a];G.a=a;G.b=b;G.l=l;G.lock=false}
+function drawMeet(){const lim=G.l+G.b*2,row=n=>{let h="";for(let k=n;k<=lim;k+=n)h+=`<button data-act="meetp" data-v="${k}">${k}</button>`;return h};
+ area(`<p class="muted">${t("q",{a:G.i+1,b:G.total})}</p><p class="story">${t("meet_q",{a:G.a,b:G.b})}</p><div class="mrow"><b>${G.a}</b>${row(G.a)}</div><div class="mrow"><b>${G.b}</b>${row(G.b)}</div>`)}
+function meetPick(el){if(G.lock)return;const v=+el.dataset.v;
+ if(v%G.a||v%G.b){G.err++;buzz();toast(t("meet_no"));el.classList.add("wrong");return}
+ if(v!==G.l){G.err++;buzz();toast(t("meet_late"));return}
+ G.lock=true;chime();document.querySelectorAll(`[data-act="meetp"][data-v="${v}"]`).forEach(b=>b.classList.add("right"));speak(v);
+ setTimeout(()=>{if(G.id!=="meet"||!$("#gA"))return;G.i++;if(G.i>=G.total){const ok=G.err<=2;area(endBox(ok,`${G.err} ✗`,`data-act="go" data-v="game" data-id="meet" data-g="${G.g}"`));if(ok)reward("lcm")}else{newMeet();drawMeet()}},1100)}
+/* divizori */
+function newDiv(){G.N=[12,16,18,20,24,30,36][rnd(0,6)];G.sel=new Set()}
+function drawDiv(){area(`<p class="muted">${t("q",{a:G.i+1,b:G.total})}</p><p class="score">${t("div_q",{n:G.N})}</p><div class="dgrid">${Array.from({length:G.N},(_,i)=>i+1).map(x=>`<button class="${G.sel.has(x)?"on":""}" data-act="dv" data-v="${x}">${x}</button>`).join("")}</div><button class="btn" data-act="dchk">${t("check")}</button><p id="dMsg" class="muted"></p>`)}
+function divCheck(){const all=Array.from({length:G.N},(_,i)=>i+1),d=all.filter(x=>G.N%x===0),miss=d.filter(x=>!G.sel.has(x)),bad=[...G.sel].filter(x=>G.N%x).sort((a,b)=>a-b);
+ if(!miss.length&&!bad.length){chime();speak(d.join(", "));G.i++;if(G.i>=G.total){const ok=G.err<=2;area(endBox(ok,`${G.err} ✗`,`data-act="go" data-v="game" data-id="divisors" data-g="${G.g}"`));if(ok)reward("div")}else{toast(t("good"));newDiv();drawDiv()}return}
+ G.err++;buzz();$("#dMsg").textContent=[bad.length?t("div_wrong",{a:bad.join(", ")}):"",miss.length?t("div_missing",{a:miss.length}):""].filter(Boolean).join(" · ")}
+/* forme cu mâna liberă */
+const SHAPES=["circle","square","tri","star","hex","spiral"];
+function guide(x,s){x.save();x.setLineDash([8,8]);x.lineWidth=4;x.strokeStyle="rgba(130,120,110,.45)";x.beginPath();const c=160,r=120,poly=(n,st,rot)=>{for(let i=0;i<=n;i++){const a=(rot+((i*st)%n)*360/n)*Math.PI/180,px=c+r*Math.cos(a),py=c+r*Math.sin(a);i?x.lineTo(px,py):x.moveTo(px,py)}};
+ if(s==="circle")x.arc(c,c,r,0,Math.PI*2);else if(s==="square")x.rect(60,60,200,200);else if(s==="tri")poly(3,1,-90);else if(s==="star")poly(5,2,-90);else if(s==="hex")poly(6,1,-90);else{for(let i=0;i<=360;i++){const a=i*Math.PI/45,rr=4+i/3.2,px=c+rr*Math.cos(a),py=c+rr*Math.sin(a);i?x.lineTo(px,py):x.moveTo(px,py)}}
+ x.stroke();x.restore()}
+function drawGeo(){const s=SHAPES[G.sh%SHAPES.length];G.len=0;
+ area(`<h3>${t("sh_"+s)}</h3><canvas id="geoC" width="320" height="320"></canvas><div class="row" style="justify-content:center;margin-top:10px"><button class="btn ghost" data-act="gclr">${t("geo_clear")}</button><button class="btn ghost" data-act="gnext">${t("geo_next")}</button><button class="btn" data-act="gdone">${t("geo_done")}</button></div>`);
+ const cv=$("#geoC"),x=cv.getContext("2d");guide(x,s);let down=false,lx=0,ly=0;
+ const pos=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*320/r.width,(e.clientY-r.top)*320/r.height]};
+ cv.addEventListener("pointerdown",e=>{down=true;[lx,ly]=pos(e);try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+ cv.addEventListener("pointermove",e=>{if(!down)return;const [px,py]=pos(e);x.strokeStyle="#7a5bb5";x.lineWidth=6;x.lineCap="round";x.beginPath();x.moveTo(lx,ly);x.lineTo(px,py);x.stroke();G.len+=Math.hypot(px-lx,py-ly);lx=px;ly=py});
+ const up=()=>{down=false};cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up)}
+const area=h=>{$("#gA").innerHTML=h};
+const endBox=(ok,stat,again)=>`<div class="card"><h2>${ok?t("good"):t("almost")}</h2><div class="score">${stat}</div>${ok&&kid()?`<p>🌼 ${t("newFlower")}</p>`:""}<div class="row" style="justify-content:center"><button class="btn" ${again}>${t("again")}</button></div></div>`;
+
+/* ritmul */
+function rBeat(){
+ if(R.mode==="play"&&R.i>0&&R.i%R.n===0&&!R.tapped){R.miss++;addTrail(R.i,true)}
+ R.i++;if(R.i>R.max){rFinish();return}
+ R.tapped=false;const m=R.i%R.n===0,e=$("#rNum");if(!e)return;
+ e.textContent=R.i;e.classList.toggle("m",m&&R.mode==="listen");e.classList.add("pulse");setTimeout(()=>e&&e.classList.remove("pulse"),110);
+ const tp=$("#rTap");if(tp)tp.className="tap";
+ if(R.mode==="listen"){if(m){drum();addTrail(R.i);speak(R.i)}else tick()}else tick();
+}
+function addTrail(x,miss){const tr=$("#rTrail");if(tr)tr.insertAdjacentHTML("beforeend",`<span class="${miss?"miss":""}">${x}</span>`)}
+function rFinish(){clearInterval(R.timer);R.run=false;$("#rGo").textContent=t("again");$("#rNum").textContent="✓";
+ if(R.mode==="listen"){$("#rStat").textContent=t("listenDone");return}
+ const tot=Math.floor(R.max/R.n),ok=R.hits>=Math.ceil(tot*.8)&&R.extra<=2;
+ $("#rStat").innerHTML=`${R.hits}/${tot} ${t("hits")} · ${R.miss} ${t("misses")} · ${R.extra} ${t("extra")}<br>${ok?t("good"):t("almost")}`;
+ if(ok)reward("r"+R.n)}
+function rStart(){ac();clearInterval(R.timer);Object.assign(R,{i:0,hits:0,miss:0,extra:0,tapped:false,run:true});
+ $("#rTrail").innerHTML="";$("#rStat").textContent="";$("#rGo").textContent=t("stop");$("#rTap").hidden=R.mode!=="play";
+ R.timer=setInterval(rBeat,R.ms);setTimeout(rBeat,150)}
+
+/* șirul cu goluri */
+function newGap(){const n=G.n,g=G.g;let s;
+ if(g===1)s=n===1?rnd(1,14):n===10?rnd(0,4)*10:rnd(0,8)*n;else s=rnd(0,g>=3?8:6)*n;
+ let seq=Array.from({length:6},(_,i)=>R2(s+i*n));if(g>=2&&Math.random()<.3)seq.reverse();
+ const b=shuffle([1,2,3,4,5]).slice(0,2).sort((a,c)=>a-c);G.seq=seq;G.blanks=b;G.bi=0;G.hint=false}
+function drawGap(){const cur=G.blanks[G.bi],ans=G.seq[cur];
+ const seq=G.seq.map((x,i)=>{const bi=G.blanks.indexOf(i);if(bi<0||bi<G.bi)return `<span>${fmt(x)}</span>`;return bi===G.bi?`<span class="q">?</span>`:`<span class="b">_</span>`}).join("");
+ area(`<p class="muted">${t("q",{a:G.round+1,b:G.total})}</p><div class="seq">${seq}</div><div class="opts">${opts(ans,G.n,4).map(o=>`<button data-act="gap" data-v="${o}">${fmt(o)}</button>`).join("")}</div><button class="btn ghost" data-act="hint">${t("hint")}</button><p class="muted" id="hintT" ${G.hint?"":"hidden"}>${t("hintTxt",{n:fmt(G.n)})}</p>`)}
+function gapPick(el){const v=+el.dataset.v,ans=G.seq[G.blanks[G.bi]];
+ if(v!==ans){G.err++;el.classList.add("wrong");buzz();return}
+ speak(v);G.bi++;
+ if(G.bi<2){drawGap();return}
+ chime();G.round++;area(`<div class="seq">${G.seq.map(x=>`<span>${fmt(x)}</span>`).join("")}</div>`);
+ setTimeout(()=>{if(G.id!=="gaps"||!$("#gA"))return;if(G.round>=G.total){const ok=G.err<=2;area(endBox(ok,`${G.err} ✗`,`data-act="go" data-v="game" data-id="gaps" data-g="${G.g}" data-n="${G.n}"`));if(ok)reward("s"+G.n)}else{newGap();drawGap()}},800)}
+
+/* poteca */
+const PP=[[30,150],[78,112],[126,146],[174,104],[222,140],[270,98],[318,132],[360,86]];
+function drawPath(){const done=G.pos>=7;
+ const st=PP.map(([x,y],i)=>`<ellipse cx="${x}" cy="${y+6}" rx="22" ry="8" fill="#000" opacity=".12"/><ellipse cx="${x}" cy="${y}" rx="22" ry="13" fill="${i<=G.pos?"#fff":"#e3ddd0"}" stroke="${i===G.pos+1?"#d64a3a":"#cfc6b4"}" stroke-width="2"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="${G.g>=3?13:16}" font-weight="700" fill="#2b2520">${i<=G.pos?fmt(G.nums[i]):"?"}</text>`).join("");
+ const [gx,gy]=PP[G.pos];
+ const svg=`<div class="svgbox"><svg viewBox="0 0 390 180"><rect width="390" height="180" rx="16" fill="#9fcf8c"/><path d="M0 60 Q120 30 230 60 T390 40" stroke="#b7dca7" stroke-width="18" fill="none"/>${st}<g transform="translate(${gx-15} ${gy-50}) scale(.5)"><g class="hopg" style="animation:hop .45s ease-out">${gnome("#d64a3a")}</g></g></svg></div><style>@keyframes hop{0%{transform:translateY(-40px)}100%{transform:none}}</style>`;
+ if(done){const ok=G.err<=2;area(svg+endBox(ok,`${G.err} ✗`,`data-act="go" data-v="game" data-id="path" data-g="${G.g}" data-n="${G.n}"`));if(ok)reward("p"+G.n);return}
+ const ans=G.nums[G.pos+1],o=opts(ans,G.n,3);
+ area(svg+`<div class="opts" style="grid-template-columns:repeat(3,minmax(0,1fr))">${o.map(x=>`<button data-act="pth" data-v="${x}">${fmt(x)}</button>`).join("")}</div>`)}
+function pathPick(el){const v=+el.dataset.v;if(v!==G.nums[G.pos+1]){G.err++;el.classList.add("wrong");buzz();return}tick();speak(v);G.pos++;drawPath()}
+
+/* steaua */
+function drawStar(){const n=G.n,cx=150,cy=150,r=112,pt=d=>{const a=(-90+d*36)*Math.PI/180;return [cx+r*Math.cos(a),cy+r*Math.sin(a)]};
+ const done=G.k>=10,line=G.d.map(d=>pt(d).map(v=>v.toFixed(1)).join(",")).join(" ");
+ const dots=Array.from({length:10},(_,d)=>{const [x,y]=pt(d),[lx,ly]=[cx+(r+24)*Math.cos((-90+d*36)*Math.PI/180),cy+(r+24)*Math.sin((-90+d*36)*Math.PI/180)];
+  return `<g data-act="stp" data-d="${d}" style="cursor:pointer"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="20" fill="transparent"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="${d===G.d[G.d.length-1]?"#d64a3a":"#3f7cc0"}"/><text x="${lx.toFixed(1)}" y="${(ly+6).toFixed(1)}" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">${d}</text></g>`}).join("");
+ const mult=Array.from({length:G.k},(_,i)=>(i+1)*n);
+ const svg=`<div class="svgbox"><svg viewBox="-10 -10 320 320"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--line)" stroke-width="2"/>${done?`<polygon points="${line}" fill="#7a5bb5" opacity=".25"/>`:""}<polyline points="${line}" fill="none" stroke="#7a5bb5" stroke-width="3" stroke-linejoin="round"/>${dots}</svg></div><div class="trail">${["0",...mult].map(x=>`<span>${x}</span>`).join("")}</div>`;
+ if(done){area(svg+`<div class="card"><h2>${t("star_done",{n})}</h2><button class="btn" data-act="go" data-v="game" data-id="star" data-g="${G.g}">${t("other")}</button></div>`);if(G.err<=3)reward("t"+n);return}
+ area(`<p class="score">${t("star_next",{a:G.k*n})}</p>`+svg)}
+function starPick(d){if(G.k>=10)return;const ans=((G.k+1)*G.n)%10;if(d!==ans){G.err++;buzz();toast(t("tryAgain"));return}tick();G.k++;G.d.push(d);speak(G.k*G.n);drawStar()}
+
+/* întreg și părți */
+function newParts(){G.N=G.g===1?rnd(5,12):rnd(10,20);G.side=Array(G.N).fill(0);G.found=[];G.need=Math.floor(G.N/2)}
+function drawParts(){const a=G.side.filter(x=>!x).length,b=G.N-a;
+ const nuts=s=>G.side.map((x,i)=>x===s?`<button class="nut" data-act="nut" data-i="${i}" aria-label="chestnut">${nut}</button>`:"").join("");
+ const all=G.found.length>=G.need;
+ area(`<div class="eq">${G.N} = ${a} + ${b}</div><div class="baskets"><div class="basket">${nuts(0)}</div><div class="basket">${nuts(1)}</div></div>
+ <div class="row" style="justify-content:center"><button class="btn" data-act="pfound" ${all?"disabled":""}>${t("parts_found")}</button><button class="btn ghost" data-act="pnew">${t("newNum")}</button></div>
+ <p class="score">${all?t("parts_all"):t("parts_have",{a:G.found.length,b:G.need})}</p><div class="trail">${G.found.map(x=>`<span>${G.N} = ${x}</span>`).join("")}</div>`)}
+function partsFound(){const a=G.side.filter(x=>!x).length,b=G.N-a;if(!a||!b){toast(t("parts_both"));return}
+ const key=Math.min(a,b)+" + "+Math.max(a,b);if(G.found.includes(key)){toast(t("parts_dup"));return}
+ G.found.push(key);G.found.sort((x,y)=>parseInt(x)-parseInt(y));speak(`${G.N} = ${a} + ${b}`);
+ if(G.found.length>=G.need)reward("parts");else chime();drawParts()}
+
+/* cei 4 pitici */
+const TPL={ro:{plus:["Piticul Plus strânge pietre prețioase. Are {a} și mai găsește {b}. Câte are acum?","Piticul Plus are {c} pietre în două pungi. Într-o pungă sunt {a}. Câte sunt în cealaltă?"],minus:["Piticul Minus avea {a} mere. A pierdut {b} pe drum. Câte i-au rămas?"],times:["Piticul Ori pune câte {b} nuci în fiecare din cele {a} coșuri. Câte nuci sunt în total?"],div:["Piticul Împarte are {a} castane și le împarte în mod egal la {b} prieteni. Câte primește fiecare?"]},
+ru:{plus:["Гномик Плюс собирает драгоценные камни. У него {a}, и он находит ещё {b}. Сколько у него теперь?","У гномика Плюс {c} камней в двух мешочках. В одном {a}. Сколько в другом?"],minus:["У гномика Минус было {a} яблок. {b} он потерял по дороге. Сколько осталось?"],times:["Гномик Умножай кладёт по {b} орехов в каждую из {a} корзин. Сколько всего орехов?"],div:["У гномика Дели {a} каштанов. Он делит их поровну между {b} друзьями. Сколько получит каждый?"]},
+en:{plus:["Gnome Plus gathers gemstones. He has {a} and finds {b} more. How many now?","Gnome Plus has {c} stones in two bags. One bag holds {a}. How many are in the other?"],minus:["Gnome Minus had {a} apples. He lost {b} on the way. How many are left?"],times:["Gnome Times puts {b} nuts in each of {a} baskets. How many nuts in all?"],div:["Gnome Divide has {a} chestnuts and shares them equally among {b} friends. How many does each get?"]}};
+function newGnome(){const op=G.op==="all"?["plus","minus","times","div"][rnd(0,3)]:G.op,g=Math.min(G.g,4);let a,b,c,ans,txt,tp=TPL[S.lang][op];
+ const top=[0,20,100,1000,10000][g];
+ if(op==="plus"){if(Math.random()<.5){if(g===1){a=rnd(1,10);b=rnd(1,Math.min(10,20-a))}else{a=rnd(top/10,top*.6);b=rnd(top/20,top*.4)}ans=a+b;txt=tp[0]}else{c=rnd(g===1?6:top/5,top);a=rnd(1,c-1);ans=c-a;txt=tp[1]}}
+ else if(op==="minus"){a=rnd(g===1?5:top/5,top);b=rnd(1,a-1);ans=a-b;txt=tp[0]}
+ else if(op==="times"){if(g>=4){a=rnd(11,25);b=rnd(2,9)}else{const m=[0,5,10,12][g];a=rnd(2,m);b=rnd(g===1?1:2,m)}ans=a*b;txt=tp[0]}
+ else{if(g>=4){b=rnd(2,9);ans=rnd(11,30)}else{const m=[0,5,10,12][g];b=rnd(2,m);ans=rnd(g===1?1:2,m)}a=b*ans;txt=tp[0]}
+ G.q={op,ans,txt:txt.replace("{a}",a).replace("{b}",b).replace("{c}",c)}}
+function drawGnome(){const q=G.q;G.lock=false;
+ area(`<p class="muted">${t("q",{a:G.i+1,b:G.total})}</p>${gnomeSvg(GN[q.op],70)}<h3>${t("gn_"+q.op)}</h3><p class="story">${esc(q.txt)}</p><div class="opts">${opts(q.ans,q.op==="times"||q.op==="div"?2:3,4).map(o=>`<button data-act="gnp" data-v="${o}">${o}</button>`).join("")}</div>`);speak(q.txt)}
+function gnomePick(el){if(G.lock)return;G.lock=true;const v=+el.dataset.v;
+ if(v===G.q.ans){G.ok++;el.classList.add("right");chime();toast(t("good"))}else{el.classList.add("wrong");buzz();toast(t("answerIs",{a:G.q.ans}));document.querySelectorAll('[data-act="gnp"]').forEach(b=>{if(+b.dataset.v===G.q.ans)b.classList.add("right")})}
+ setTimeout(()=>{if(G.id!=="gnomes"||!$("#gA"))return;G.i++;if(G.i>=G.total){const ok=G.ok>=5;area(endBox(ok,t("correctN",{a:G.ok,b:G.total}),`data-act="go" data-v="game" data-id="gnomes" data-g="${G.g}" data-op="${G.op}"`));if(ok)reward("gn")}else{newGnome();drawGnome()}},1300)}
+
+/* cifre romane */
+const ROM=["","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"];
+function newRoman(){const n=rnd(1,12),s=new Set([n]);while(s.size<4)s.add(rnd(1,12));G.q={n,dir:rnd(0,1),o:shuffle([...s])}}
+function drawRoman(){const q=G.q;G.lock=false;
+ area(`<p class="muted">${t("q",{a:G.i+1,b:G.total})}</p><p class="score">${q.dir?t("roman_q2"):t("roman_q")}</p><div class="bigNum" style="color:var(--ink)">${q.dir?q.n:ROM[q.n]}</div><div class="opts">${q.o.map(x=>`<button data-act="rmp" data-v="${x}">${q.dir?ROM[x]:x}</button>`).join("")}</div>`)}
+function romanPick(el){if(G.lock)return;G.lock=true;const v=+el.dataset.v;
+ if(v===G.q.n){el.classList.add("right");chime()}else{G.err++;el.classList.add("wrong");buzz();toast(t("answerIs",{a:G.q.dir?ROM[G.q.n]:G.q.n}))}
+ speak(G.q.n);setTimeout(()=>{if(G.id!=="roman"||!$("#gA"))return;G.i++;if(G.i>=G.total){const ok=G.err<=2;area(endBox(ok,t("correctN",{a:G.total-G.err,b:G.total}),`data-act="go" data-v="game" data-id="roman" data-g="${G.g}"`));if(ok)reward("roman")}else{newRoman();drawRoman()}},1100)}
+
+/* par / impar */
+function drawParity(){G.lock=false;
+ area(`<p class="muted">${t("q",{a:G.i+1,b:G.total})}</p><p class="score">${t("parity_q")}</p><div class="bigNum" style="color:var(--ink)">${G.x}</div><div id="pDots"></div><div class="opts"><button data-act="par" data-v="0">${t("even")}</button><button data-act="par" data-v="1">${t("odd")}</button></div>`)}
+function parityPick(el){if(G.lock)return;G.lock=true;const v=+el.dataset.v,ans=G.x%2;
+ if(v===ans){el.classList.add("right");chime()}else{G.err++;el.classList.add("wrong");buzz()}
+ if(G.x<=20){const pairs=Math.floor(G.x/2);$("#pDots").innerHTML=`<div class="dots">${"<span><i></i><i></i></span>".repeat(pairs)}${ans?'<span style="border-color:var(--red)"><i style="background:var(--red)"></i></span>':""}</div>`}
+ else $("#pDots").innerHTML=`<p class="muted">${String(G.x).slice(-1)} → ${ans?t("odd"):t("even")}</p>`;
+ setTimeout(()=>{if(G.id!=="parity"||!$("#gA"))return;G.i++;if(G.i>=G.total){const ok=G.err<=2;area(endBox(ok,t("correctN",{a:G.total-G.err,b:G.total}),`data-act="go" data-v="game" data-id="parity" data-g="${G.g}"`));if(ok)reward("parity")}else{G.x=rnd(1,G.g===1?20:100);drawParity()}},1500)}
+
+/* ---------- acțiuni ---------- */
+const ACT={
+go(d){const p={};for(const k of ["g","id","n","op"])if(d[k]!==undefined)p[k]=d[k];go(d.v,p)},
+lang(d){S.lang=d.l;save();if(V.view==="game"&&R.run)return;render()},
+pick(d){S.cur=d.id;save();render()},
+addform(){$("#addBox").innerHTML=`<form id="addF" class="row" style="margin-top:12px"><input id="kName" placeholder="${t("childName")}" maxlength="30" required><select id="kGrade">${[1,2,3,4,5].map(g=>`<option value="${g}">${t("grade",{n:g})}</option>`).join("")}</select><button class="btn">${t("save")}</button></form>`;$("#kName").focus();
+ $("#addF").addEventListener("submit",e=>{e.preventDefault();const nm=$("#kName").value.trim();if(!nm)return;const k={id:"k"+Date.now(),name:nm,grade:+$("#kGrade").value,flowers:0,prog:{}};S.kids.push(k);S.cur=k.id;save();render()})},
+voice(d){S.voice=d.on==="1";save();render()},
+vtest(){speak(S.lang==="ru"?"Один, два, три":S.lang==="en"?"One, two, three":"Unu, doi, trei")},
+limit(d){S.limit=+d.m;playStart=null;save();render()},
+kdel(d){if(confirmKey!=="d"+d.id){confirmKey="d"+d.id;render();return}confirmKey=null;S.kids=S.kids.filter(k=>k.id!==d.id);if(S.cur===d.id)S.cur=S.kids[0]?S.kids[0].id:null;save();render()},
+kreset(d){if(confirmKey!=="r"+d.id){confirmKey="r"+d.id;render();return}confirmKey=null;const k=S.kids.find(x=>x.id===d.id);if(k){k.flowers=0;k.prog={}}save();render()},
+"r-go"(){if(R.run){clearInterval(R.timer);R.run=false;$("#rGo").textContent=t("start");return}rStart()},
+"r-mode"(d,el){if(R.run)return;R.mode=d.m;el.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===el));$("#rHelp").textContent=R.mode==="play"?t("r_help"):t("r_listen");$("#rTap").hidden=R.mode!=="play"},
+"r-tempo"(d,el){if(R.run)return;R.ms=+d.ms;el.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===el))},
+"r-tap"(d,el){if(!R.run||R.mode!=="play"||R.tapped||R.i<1)return;R.tapped=true;
+ if(R.i%R.n===0){R.hits++;drum();addTrail(R.i);el.className="tap ok";speak(R.i)}else{R.extra++;el.className="tap bad"}},
+gap(d,el){gapPick(el)},
+hint(){G.hint=!G.hint;const h=$("#hintT");if(h)h.hidden=!G.hint},
+pth(d,el){pathPick(el)},
+stp(d){starPick(+d.d)},
+nut(d){const i=+d.i;G.side[i]=G.side[i]?0:1;tick();drawParts()},
+pfound(){partsFound()},
+pnew(){newParts();drawParts()},
+gnp(d,el){gnomePick(el)},
+rmp(d,el){romanPick(el)},
+par(d,el){parityPick(el)},
+qp(d,el){qPick(el)},
+coin(d){coinAdd(+d.v)},
+mrm(d){if(G.lock)return;G.paid.splice(+d.i,1);tick();drawMoney()},
+mclr(){if(G.lock)return;G.paid=[];drawMoney()},
+meetp(d,el){meetPick(el)},
+dv(d,el){const v=+d.v;G.sel.has(v)?G.sel.delete(v):G.sel.add(v);el.classList.toggle("on");tick()},
+dchk(){divCheck()},
+gclr(){drawGeo()},
+gnext(){G.sh++;drawGeo()},
+gdone(){if(G.len<250){toast(t("geo_more"));return}reward("geo");G.sh++;setTimeout(()=>{if(G.id==="geometry"&&$("#gA"))drawGeo()},900)},
+overok(){$("#over").classList.remove("show");playStart=null;go("home")}
+};
+document.addEventListener("click",e=>{const el=e.target.closest("[data-act]");if(!el)return;const a=el.dataset.act;
+ if(a==="kgrade")return;if(ACT[a]){if(a!=="kdel"&&a!=="kreset")confirmKey=null;ACT[a](el.dataset,el)}});
+document.addEventListener("change",e=>{const el=e.target;if(el.dataset&&el.dataset.act==="kgrade"){const k=S.kids.find(x=>x.id===el.dataset.id);if(k){k.grade=+el.value;save()}}});
+document.addEventListener("keydown",e=>{if(e.code==="Space"&&V.view==="game"&&R.run&&R.mode==="play"){e.preventDefault();ACT["r-tap"]({},$("#rTap"))}});
+setInterval(()=>{if(!S.limit||!playStart)return;if(V.view!=="child"&&V.view!=="game")return;if(Date.now()-playStart>S.limit*60000){if(cleanup){cleanup();cleanup=null}$("#overT").textContent=t("timeUp");$("#over").classList.add("show")}},15000);
+
+window.appBack=()=>{if($("#over").classList.contains("show")){ACT.overok();return true}if(V.view==="home")return false;const b=document.querySelector("#app .back");if(b)b.click();else go("home");return true};
+if(S.kids.length&&!kid())S.cur=S.kids[0].id;
+render();
+}
+</script>
+</body>
+</html>
